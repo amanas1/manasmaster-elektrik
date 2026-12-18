@@ -37,10 +37,10 @@ const Footer = () => {
             <h4 className="text-gray-900 font-extrabold mb-6 text-lg tracking-tight">Популярные услуги</h4>
             <ul className="space-y-3">
               {[
-                { name: "Вызов электрика", path: "/uslugi/vyzov-elektrika/medeuskij" },
-                { name: "Установка люстры", path: "/uslugi/ustanovka-lyustr/medeuskij" },
-                { name: "Ремонт проводки", path: "/uslugi/remont-provodki/medeuskij" },
-                { name: "Замена розеток", path: "/uslugi/ustanovka-rozetok/medeuskij" }
+                { name: "Вызов электрика в Алматы", path: "/vyzov-elektrika-almaty" },
+                { name: "Ремонт проводки в Алматы", path: "/remont-provodki-almaty" },
+                { name: "Сборка электрощита", path: "/sborka-schitov-almaty" },
+                { name: "Установка люстр и розеток", path: "/ustanovka-lyustr-almaty" }
               ].map((link) => (
                 <li key={link.name}>
                   <Link to={link.path} className="text-gray-600 text-sm hover:text-[#DC2626] transition-colors flex items-center gap-2 group">
@@ -57,13 +57,15 @@ const Footer = () => {
             <h4 className="text-gray-900 font-extrabold mb-6 text-lg tracking-tight">Полезные статьи</h4>
             <ul className="space-y-3">
               {[
-                "Безопасность электропроводки",
-                "Как выбрать люстру"
-              ].map((title) => (
-                <li key={title}>
-                  <Link to="/blog" className="text-gray-600 text-sm hover:text-[#DC2626] transition-colors flex items-center gap-2 group">
+                { title: "Признаки неисправной проводки", path: "/blog/wiring" },
+                { title: "Современный электрощит и УЗО", path: "/blog/shield" },
+                { title: "Подключение мощной техники", path: "/blog/appliances" },
+                { title: "Электрический тёплый пол", path: "/blog/floorheating" }
+              ].map((article) => (
+                <li key={article.path}>
+                  <Link to={article.path} className="text-gray-600 text-sm hover:text-[#DC2626] transition-colors flex items-center gap-2 group">
                     <ChevronRight size={14} className="text-gray-400 group-hover:text-[#DC2626] transition-colors" />
-                    {title}
+                    {article.title}
                   </Link>
                 </li>
               ))}

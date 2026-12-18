@@ -468,7 +468,9 @@ const homepageSchema = {
   '@graph': [
     {
       '@type': 'Electrician',
-      'name': 'Мастер Манас — Электрик Алматы',
+      'name': 'Электрик Алматы — Мастер Манас',
+      'alternateName': ['Электрик Алматы', 'Электрик на дом Алматы', 'Услуги электрика Алматы'],
+      'description': 'Профессиональный электрик в Алматы с круглосуточным выездом за 30 минут: ремонт и замена проводки, сборка электрощитов, розетки, освещение и подключение техники.',
       'image': `${BASE_URL}/images/hero_electrician.png`,
       'url': BASE_URL,
       'telephone': ['+77055535332', '+77074791020'],
@@ -515,8 +517,8 @@ const homepageBodyHtml = `
   <header style="background:linear-gradient(135deg,#1f2937,#374151);color:#fff;padding:60px 40px;border-radius:12px;margin-bottom:40px;background-image:url('/images/hero_electrician.png');background-size:cover;background-position:center;position:relative">
     <div style="position:absolute;inset:0;background:rgba(17,24,39,0.75);border-radius:12px"></div>
     <div style="position:relative;z-index:1">
-      <h1 style="font-size:40px;font-weight:900;margin:0 0 16px 0;line-height:1.2">Электрик в Алматы<br>профессионал своего дела</h1>
-      <p style="font-size:18px;opacity:.9;margin:0 0 24px 0;max-width:500px">Электромонтажные работы для квартиры, дома и офиса. Выезд за 30 минут, 24/7.</p>
+      <h1 style="font-size:40px;font-weight:900;margin:0 0 16px 0;line-height:1.2">Электрик Алматы —<br>вызов электрика на дом 24/7</h1>
+      <p style="font-size:18px;opacity:.9;margin:0 0 24px 0;max-width:560px">Профессиональный электрик для квартиры, частного дома и офиса в Алматы. Срочный выезд за 30–40 минут, гарантия и честная смета до начала работ.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a href="tel:+77055535332" style="background:#4ADE80;color:#111;padding:16px 32px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px">📞 ${PHONE1}</a>
         <a href="${WA_LINK}" style="background:#DC2626;color:#fff;padding:16px 32px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px">💬 WhatsApp</a>
@@ -541,8 +543,8 @@ const homepageBodyHtml = `
 
   <!-- Districts -->
   <section style="background:#f9fafb;border-radius:12px;padding:32px;margin-bottom:40px">
-    <h2 style="font-size:24px;font-weight:700;margin-bottom:8px">Электрик по районам Алматы</h2>
-    <p style="color:#4b5563;margin-bottom:20px">Выезжаем во все районы города в течение 30–45 минут.</p>
+    <h2 style="font-size:24px;font-weight:700;margin-bottom:8px">Электрик Алматы по районам и микрорайонам</h2>
+    <p style="color:#4b5563;margin-bottom:20px">Выезжаем во все 8 районов и микрорайоны (Орбита 1–4, Аксай 1–5, Таугуль, Мамыр, Самал, Коктем, Тастак, Алмагуль, Жетысу, Казахфильм) за 30–40 минут.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
       ${seoData.districts.map(d => `
       <a href="${BASE_URL}/elektrik-${d.id}-rayon" style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:16px;text-decoration:none;color:#1f2937;font-weight:600;display:block">
@@ -586,8 +588,8 @@ const homepageBodyHtml = `
 
 // Inject homepage content into root index.html
 let homepageHtml = template
-  .replace(/<title>.*?<\/title>/, '<title>Электрик Алматы | Вызов мастера за 30 мин, 24/7 — Мастер Манас</title>')
-  .replace(/<meta name="description" content=".*?"\s*\/>/, '<meta name="description" content="Электрик в Алматы — выезд за 30 минут, 24/7. Ремонт проводки, установка люстр, сборка электрощита, розетки. от 3 500 ₸. ☎ +7 (705) 553-53-32." />')
+  .replace(/<title>.*?<\/title>/, '<title>Электрик Алматы — вызов электрика на дом за 30 мин, 24/7 | от 3 500 ₸</title>')
+  .replace(/<meta name="description" content=".*?"\s*\/>/, '<meta name="description" content="Профессиональный электрик в Алматы с выездом на дом за 30 минут, 24/7. Услуги электрика: ремонт проводки, розетки, люстры, сборка электрощита. От 3 500 ₸, гарантия. ☎ +7 (705) 553-53-32." />')
   .replace(/<meta property="og:url" content=".*?"\s*\/>/, `<meta property="og:url" content="${BASE_URL}/" />`);
 
 const homepageSchemaTag = `<script type="application/ld+json">${JSON.stringify(homepageSchema)}</script>`;
