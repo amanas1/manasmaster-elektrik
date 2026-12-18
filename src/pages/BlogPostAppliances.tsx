@@ -77,8 +77,8 @@ const BlogPostAppliances = () => {
                   <li><a href="#sec-2" className="hover:text-[#DC2626] transition-colors">2. Инфографика: схема подключения от щитка</a></li>
                   <li><a href="#sec-3" className="hover:text-[#DC2626] transition-colors">3. Таблица подбора кабеля, автоматов и УЗО</a></li>
                   <li><a href="#sec-4" className="hover:text-[#DC2626] transition-colors">4. Пошаговый алгоритм моей работы (6 шагов)</a></li>
-                  <li><a href="#sec-5" className="hover:text-[#DC2626] transition-colors">5. Случай из моей практики в Алматы</a></li>
-                  <li><a href="#sec-6" className="hover:text-[#DC2626] transition-colors">6. Цены 2026 года и выезд по всем районам</a></li>
+                  <li><a href="#sec-5" className="hover:text-[#DC2626] transition-colors">5. 5 главных ошибок: чего НЕ нужно делать</a></li>
+                  <li><a href="#sec-6" className="hover:text-[#DC2626] transition-colors">6. Случай из практики и цены 2026 года</a></li>
                 </ol>
               </nav>
 
@@ -307,10 +307,51 @@ const BlogPostAppliances = () => {
                 </figcaption>
               </figure>
 
-              {/* Раздел 5: Личный случай из практики мастера */}
+              {/* Раздел 5: Ошибки — чего НЕ нужно делать */}
               <h2 id="sec-5" className="text-2xl font-bold text-gray-900 mt-10 mb-4 flex items-center gap-3">
                 <span className="w-8 h-8 rounded-lg bg-[#DC2626] text-white text-sm font-extrabold flex items-center justify-center shrink-0">5</span>
-                Случай из моей практики в Алматы: как сэкономить 180 000 ₸ на ремонте плиты
+                5 главных ошибок: чего точно НЕ нужно делать (из моего 15-летнего опыта)
+              </h2>
+              <p className="mb-5">
+                Честно говоря, больше всего мне жаль, когда люди тратят немалые деньги на ремонт и технику, а потом всё портят мелкой ошибкой при подключении. Вот антирейтинг из 5 вещей, которые я вижу на объектах в Алматы чаще всего:
+              </p>
+              <div className="space-y-3.5 mb-8">
+                {[
+                  {
+                    bad: "Ошибка №1. Включать духовку, бойлер или обогреватель через тройник или дешёвый удлинитель",
+                    why: "Внутри дешёвых «пилотов» часто стоит провод сечением 0,75 мм² и тонкие латунные пластины. При нагрузке 2–3 кВт они нагреваются до плавления за 20–30 минут. Мощная техника должна идти только напрямую в розетку или клеммник."
+                  },
+                  {
+                    bad: "Ошибка №2. Ставить «автомат помощнее» (25 А вместо 16 А), если старый выбивает",
+                    why: "Автомат защищает кабель, а не прибор. Если на кабель 2,5 мм² поставить 25 А, он перестанет выбивать — но провод начнёт плавиться прямо внутри стены."
+                  },
+                  {
+                    bad: "Ошибка №3. Делать «зануление» в розетке старого дома без земли",
+                    why: "Некоторые горе-мастера ставят перемычку между нулём и заземляющим контактом розетки. При отгорании нуля в подъездном щите на корпусе вашей стиральной машины или бойлера мгновенно окажется смертельно опасное напряжение 220 В."
+                  },
+                  {
+                    bad: "Ошибка №4. Ставить розетку прямо за корпусом посудомойки или под сифоном раковины",
+                    why: "При малейшей протечке шланга вода попадает прямо в розетку, а чтобы выдернуть вилку, придётся вытаскивать всю встроенную технику. Розетку я всегда выношу в соседний шкафчик на высоте 30–50 см от пола."
+                  },
+                  {
+                    bad: "Ошибка №5. Скручивать многожильный провод без наконечников или соединять медь с алюминием напрямую",
+                    why: "Такой контакт через полгода окисляется, начинает трещать и греться. Я использую только обжим гильзами НШВИ и правильные клеммники."
+                  }
+                ].map((err, i) => (
+                  <div key={i} className="bg-red-50/70 border border-red-100 rounded-2xl p-5">
+                    <div className="font-bold text-[#B91C1C] text-sm mb-1.5 flex items-start gap-2">
+                      <AlertTriangle size={18} className="shrink-0 mt-0.5" />
+                      <span>{err.bad}</span>
+                    </div>
+                    <p className="text-sm text-gray-700 leading-relaxed pl-6">{err.why}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Раздел 6: Личный случай из практики и цены */}
+              <h2 id="sec-6" className="text-2xl font-bold text-gray-900 mt-10 mb-4 flex items-center gap-3">
+                <span className="w-8 h-8 rounded-lg bg-[#DC2626] text-white text-sm font-extrabold flex items-center justify-center shrink-0">6</span>
+                Случай из моей практики в Алматы и актуальные цены 2026 года
               </h2>
               <div className="bg-slate-50 border-l-4 border-slate-800 p-6 rounded-r-2xl mb-8 text-sm text-gray-700 leading-relaxed space-y-3">
                 <p>
@@ -324,11 +365,9 @@ const BlogPostAppliances = () => {
                 </p>
               </div>
 
-              {/* Раздел 6: Цены */}
-              <h2 id="sec-6" className="text-2xl font-bold text-gray-900 mt-10 mb-4 flex items-center gap-3">
-                <span className="w-8 h-8 rounded-lg bg-[#DC2626] text-white text-sm font-extrabold flex items-center justify-center shrink-0">6</span>
-                Сколько стоит установка бытовой техники в Алматы (прайс 2026)
-              </h2>
+              <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">
+                Стоимость установки бытовой техники в Алматы (2026)
+              </h3>
               <p className="mb-4">
                 Итоговую стоимость я всегда называю до начала работ после осмотра — никаких «сюрпризов» в конце. Выезд по городу входит в стоимость заказа:
               </p>
