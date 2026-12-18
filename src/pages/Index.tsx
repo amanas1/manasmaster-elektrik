@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import seoData from "../data/seo-data.json";
 import SEO from "../components/SEO";
-import { Clock, ShieldCheck, ThumbsUp, Zap, MapPin, ArrowRight, CheckCircle2, Calendar, Phone } from "lucide-react";
+import { Clock, ShieldCheck, ThumbsUp, Zap, MapPin, ArrowRight, CheckCircle2, Calendar, Phone, Calculator } from "lucide-react";
 import { useState } from "react";
 
 const Index = () => {
@@ -37,8 +37,8 @@ const Index = () => {
     <div className="min-h-screen bg-white">
       <SEO
         title="Электрик Алматы — вызов электрика на дом за 30 мин, 24/7 | от 3 500 ₸"
-        description="Профессиональный электрик в Алматы с выездом на дом за 30 минут, 24/7. Услуги электрика: ремонт проводки, розетки, люстры, сборка электрощита. От 3 500 ₸, гарантия. ☎ +7 (705) 553-53-32."
-        keywords="электрик Алматы, электрик, вызвать электрика Алматы, электрик на дом Алматы, услуги электрика Алматы, аварийный электрик 24/7, ремонт проводки Алматы, сборка щита"
+        description="Профессиональный электрик в Алматы с выездом на дом за 30 минут, 24/7. Услуги электрика: ремонт проводки, установка и ремонт люстры, установка генератора, подключение бытовой техники и сборка щита. От 3 500 ₸. ☎ +7 (705) 553-53-32."
+        keywords="электрик Алматы, электрик, вызвать электрика Алматы, установка люстры Алматы, ремонт люстры Алматы, установка генератора Алматы, установка бытовой техники Алматы, ремонт проводки Алматы, сборка щита"
         canonical="https://manasmaster.kz/"
         ogImage="https://manasmaster.kz/images/hero_electrician.png"
       />
@@ -235,9 +235,40 @@ const Index = () => {
               </div>
             ))}
           </div>
-          <div className="text-center mt-12">
+          <div className="text-center mt-12 flex flex-wrap items-center justify-center gap-4">
             <Link to="/services" className="inline-flex items-center justify-center px-8 py-3.5 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition-colors">
               Все услуги
+            </Link>
+            <Link to="/calculator" className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-slate-900 border-2 border-slate-200 font-bold rounded-xl hover:border-[#DC2626] hover:text-[#DC2626] transition-colors">
+              <Calculator size={18} />
+              Онлайн-калькулятор сметы
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Online Calculator CTA Banner */}
+      <section className="py-14 bg-gradient-to-r from-[#DC2626] to-[#B91C1C] text-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+                <Calculator size={14} /> Бесплатный расчёт онлайн
+              </div>
+              <h2 className="text-2xl md:text-3xl font-extrabold mb-3 tracking-tight">
+                Рассчитайте стоимость услуг электрика за 1 минуту
+              </h2>
+              <p className="text-red-100 text-[15px] leading-relaxed">
+                Узнайте ориентировочную цену на замену проводки, сборку щита, установку и ремонт люстры, подключение генератора или бытовой техники по актуальным ценам 2026 года.
+              </p>
+            </div>
+            <Link
+              to="/calculator"
+              className="shrink-0 inline-flex items-center gap-2.5 bg-white text-[#DC2626] hover:bg-red-50 px-8 py-4 rounded-2xl font-extrabold text-base shadow-xl transition-all hover:-translate-y-0.5"
+            >
+              <Calculator size={20} />
+              Открыть калькулятор
+              <ArrowRight size={18} />
             </Link>
           </div>
         </div>
@@ -538,11 +569,10 @@ const Index = () => {
               <h3 className="text-[17px] font-bold text-slate-900">Электромонтажные работы в Алматы</h3>
               <p>
                 Если вам нужно срочно <strong>вызвать электрика в Алматы</strong>, мастер Манас выполнит любые бытовые и капитальные задачи.
-                Делаем полный спектр <strong>электромонтажных работ</strong>: от замены искрящей розетки и
-                установки люстры до замены проводки под ключ, сборки электрощита и установки реле контроля напряжения.
+                Делаем полный спектр <strong>электромонтажных работ</strong>: <strong>установка люстры</strong> и <strong>ремонт люстры</strong> любой сложности, замена розеток, <strong>установка генератора</strong> для частного дома, <strong>установка бытовой техники</strong>, ремонт проводки и сборка электрощита.
               </p>
               <p>
-                Особое внимание в осенне-зимний сезон 2026 года уделяем профилактике перегрузок: прокладываем отдельные силовые линии под обогреватели, бойлеры, индукционные плиты, духовые шкафы, тёплые полы и зарядные станции для электромобилей. Все соединения проверяются приборами, а смета согласуется до старта работ.
+                Особое внимание в 2026 году уделяем защите от перегрузок и скачков напряжения: прокладываем отдельные силовые линии под обогреватели, бойлеры, индукционные плиты, духовые шкафы, тёплые полы и зарядные станции для электромобилей. Все соединения проверяются приборами, а смета согласуется до старта работ.
               </p>
               <p>
                 Работаем с квартирами в новостройках и старом фонде, частными домами, офисами и коммерческими объектами. Выезд по городу входит в стоимость заказа.
@@ -550,12 +580,14 @@ const Index = () => {
               <h3 className="text-[16px] font-bold text-slate-900 pt-2">Популярные услуги электрика</h3>
               <ul className="space-y-1.5">
                 {[
-                  { label: "Вызов электрика на дом в Алматы", to: "/uslugi/vyzov-elektrika/medeuskij" },
-                  { label: "Замена и ремонт электропроводки", to: "/uslugi/remont-provodki/bostandykskij" },
-                  { label: "Установка люстр и светильников", to: "/uslugi/ustanovka-lyustr/almalinskij" },
-                  { label: "Монтаж и замена электрощита", to: "/uslugi/sborka-schitov/auezovskij" },
-                  { label: "Установка розеток и выключателей", to: "/uslugi/ustanovka-rozetok/zhetysuskij" },
-                  { label: "Подключение бытовой техники", to: "/uslugi/podkluchenie-tehniki/bostandykskij" },
+                  { label: "Вызов электрика на дом в Алматы", to: "/vyzov-elektrika-almaty" },
+                  { label: "Установка люстры и светильников", to: "/ustanovka-lyustr-almaty" },
+                  { label: "Ремонт люстры (патроны, пульты, LED)", to: "/remont-lustry-almaty" },
+                  { label: "Установка генератора и АВР в Алматы", to: "/ustanovka-generatora-almaty" },
+                  { label: "Установка и подключение бытовой техники", to: "/podkluchenie-tehniki-almaty" },
+                  { label: "Замена и ремонт электропроводки", to: "/remont-provodki-almaty" },
+                  { label: "Сборка и замена электрощита", to: "/sborka-schitov-almaty" },
+                  { label: "Установка розеток и выключателей", to: "/ustanovka-rozetok-almaty" },
                 ].map((item) => (
                   <li key={item.to}>
                     <Link to={item.to} className="text-[#DC2626] hover:underline font-medium">→ {item.label}</Link>
@@ -568,8 +600,8 @@ const Index = () => {
             <div className="space-y-4">
               <h3 className="text-[17px] font-bold text-slate-900">Электрик Алматы по районам и микрорайонам</h3>
               <p>
-                Наш <strong>электрик</strong> оперативно выезжает во все районы города.
-                <strong> Электрик в Медеуском</strong>, <strong>Бостандыкском</strong>, <strong>Алмалинском</strong>, <strong>Ауэзовском</strong> и других районах Алматы приезжает за 30–40 минут. Обслуживаем микрорайоны: Орбита 1–4, Аксай 1–5, Таугуль, Мамыр, Самал, Коктем, Тастак, Алмагуль, Жетысу, Казахфильм, а также пригород.
+                Наш <strong>электрик</strong> оперативно выезжает во все 8 районов города.
+                <strong> Электрик в Медеуском</strong>, <strong>Бостандыкском</strong>, <strong>Алмалинском</strong>, <strong>Ауэзовском</strong>, <strong>Жетысуском</strong>, <strong>Алатауском</strong>, <strong>Наурызбайском</strong> и <strong>Турксибском</strong> районах приезжает за 20–45 минут.
               </p>
               <p>
                 Учитываем особенности застройки: от старых панельных домов с алюминиевой проводкой до новых ЖК и коттеджей. Вы получаете работу опытного мастера-<strong>электрика</strong> с прозрачным прайсом. Позвоните нам:{" "}
@@ -579,30 +611,47 @@ const Index = () => {
               <h3 className="text-[16px] font-bold text-slate-900 pt-2">Цены электрика в Алматы (основные работы)</h3>
               <ul className="space-y-1 text-[13px] text-slate-700 bg-white p-4 rounded-xl border border-slate-100">
                 <li className="flex justify-between"><span>Вызов электрика и диагностика</span><strong className="text-[#DC2626]">от 3 500 ₸</strong></li>
-                <li className="flex justify-between"><span>Замена розетки / выключателя</span><strong className="text-[#DC2626]">от 1 500 ₸</strong></li>
-                <li className="flex justify-between"><span>Установка люстры / светильника</span><strong className="text-[#DC2626]">от 4 000 ₸</strong></li>
+                <li className="flex justify-between"><span>Установка люстры / светильника</span><strong className="text-[#DC2626]">от 5 000 ₸</strong></li>
+                <li className="flex justify-between"><span>Ремонт люстры (патроны, блоки, пульты)</span><strong className="text-[#DC2626]">от 7 000 ₸</strong></li>
+                <li className="flex justify-between"><span>Установка бытовой техники (плита, бойлер)</span><strong className="text-[#DC2626]">от 6 000 ₸</strong></li>
+                <li className="flex justify-between"><span>Установка генератора и АВР</span><strong className="text-[#DC2626]">от 25 000 ₸</strong></li>
                 <li className="flex justify-between"><span>Сборка электрощита (до 12 модулей)</span><strong className="text-[#DC2626]">от 15 000 ₸</strong></li>
-                <li className="flex justify-between"><span>Ремонт и замена проводки</span><strong className="text-[#DC2626]">от 8 000 ₸</strong></li>
-              </ul>
-              <h3 className="text-[16px] font-bold text-slate-900 pt-2">Выбрать район</h3>
-              <ul className="grid grid-cols-2 gap-1.5">
-                {[
-                  { label: "Медеуский район", to: "/uslugi/vyzov-elektrika/medeuskij" },
-                  { label: "Бостандыкский", to: "/uslugi/vyzov-elektrika/bostandykskij" },
-                  { label: "Алмалинский", to: "/uslugi/vyzov-elektrika/almalinskij" },
-                  { label: "Ауэзовский", to: "/uslugi/vyzov-elektrika/auezovskij" },
-                  { label: "Жетысуский", to: "/uslugi/vyzov-elektrika/zhetysuskij" },
-                  { label: "Алатауский", to: "/uslugi/vyzov-elektrika/alatauskij" },
-                  { label: "Наурызбайский", to: "/uslugi/vyzov-elektrika/nauryzbajskij" },
-                  { label: "Турксибский", to: "/uslugi/vyzov-elektrika/turksibskij" },
-                ].map((item) => (
-                  <li key={item.to}>
-                    <Link to={item.to} className="text-[#DC2626] hover:underline font-medium text-[13px]">→ {item.label}</Link>
-                  </li>
-                ))}
+                <li className="flex justify-between"><span>Ремонт и замена проводки</span><strong className="text-[#DC2626]">от 10 000 ₸</strong></li>
               </ul>
             </div>
 
+          </div>
+
+          {/* All 8 Districts of Almaty */}
+          <div className="mt-12 pt-10 border-t border-slate-200">
+            <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 mb-2 text-center">
+              Электрик во всех 8 районах Алматы
+            </h3>
+            <p className="text-center text-slate-500 text-sm mb-6">
+              Выберите ваш район, чтобы посмотреть микрорайоны выезда, время прибытия мастера и цены
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {seoData.districts.map((d) => (
+                <Link
+                  key={d.id}
+                  to={`/elektrik-${d.id}-rayon`}
+                  className="bg-white rounded-2xl p-4 border border-slate-200 hover:border-[#DC2626] hover:shadow-md transition-all group flex flex-col"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="font-bold text-slate-900 text-sm group-hover:text-[#DC2626] transition-colors flex items-center gap-1.5">
+                      <MapPin size={15} className="text-[#DC2626] shrink-0" />
+                      {d.name}
+                    </span>
+                    <span className="text-[11px] font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-full shrink-0">
+                      {d.arrivalTime}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">
+                    {d.microdistricts.slice(0, 5).join(", ")}
+                  </p>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -8,6 +8,7 @@ const BASE_URL = "https://manasmaster.kz";
 const ServiceDistrictPage = () => {
   const { serviceId, districtId } = useParams();
 
+  const isDistrictLanding = !serviceId && Boolean(districtId);
   const effectiveServiceId = serviceId || "vyzov-elektrika";
   const service = seoData.services.find((s) => s.id === effectiveServiceId);
 
@@ -15,6 +16,10 @@ const ServiceDistrictPage = () => {
     id: "almaty",
     name: "Алматы",
     nameGenitive: "Алматы",
+    nameDative: "Алматы",
+    arrivalTime: "30–40 мин",
+    microdistricts: [] as string[],
+    housingNote: "",
   };
 
   if (!service) {
@@ -29,28 +34,35 @@ const ServiceDistrictPage = () => {
   const isAlmatyPage = district.id === "almaty";
   const locationText = isAlmatyPage ? "Алматы" : `${district.nameGenitive} Алматы`;
   const districtShort = isAlmatyPage ? "Алматы" : district.name;
+  const districtDative = isAlmatyPage ? "Алматы" : `${district.nameDative || district.nameGenitive} Алматы`;
+  const arrivalTime = district.arrivalTime || "30–40 мин";
 
   // ── Title (CTR-оптимизированный) ──────────────────────────────────────────
   const title = isAlmatyPage
-    ? `${service.title} в Алматы — выезд за 30 мин, 24/7 | Мастер Манас`
-    : `${service.title} в ${locationText} — ${service.price}, 24/7 | Мастер Манас`;
+    ? `${service.title} в Алматы — ${service.price}, выезд за 30 мин, 24/7 | Мастер Манас`
+    : isDistrictLanding
+      ? `Электрик в ${locationText} — выезд за ${arrivalTime}, от 3 500 ₸, 24/7 | Мастер Манас`
+      : `${service.title} в ${locationText} — ${service.price}, выезд за ${arrivalTime}, 24/7 | Мастер Манас`;
 
   // ── Description ───────────────────────────────────────────────────────────
+  const microList = district.microdistricts?.slice(0, 4).join(", ");
   const description = isAlmatyPage
-    ? `${service.title} в Алматы — ${service.price}. Выезд мастера за 30 минут, работаем 24/7. Гарантия качества. Звоните: +7 (705) 553-53-32.`
-    : `${service.title} в ${locationText} — ${service.price}. Мастер-электрик приедет за 30 минут. Работаем круглосуточно. Гарантия на работы. ☎ +7 (705) 553-53-32.`;
+    ? `${service.title} в Алматы — ${service.price}. Выезд электрика за 30 минут, работаем 24/7. Гарантия качества. Звоните: +7 (705) 553-53-32.`
+    : `${isDistrictLanding ? "Услуги электрика" : service.title} в ${locationText}${microList ? ` (${microList})` : ""} — ${service.price}. Выезд за ${arrivalTime}, 24/7, гарантия. ☎ +7 (705) 553-53-32.`;
 
   const keywords = isAlmatyPage
     ? `${service.title.toLowerCase()}, ${service.title.toLowerCase()} Алматы, ${service.seoTitle || ""}, электрик Алматы, выезд мастера`
-    : `${service.title.toLowerCase()} ${district.name.toLowerCase()}, электрик ${district.name.toLowerCase()}, ${service.title.toLowerCase()} Алматы`;
+    : `электрик ${district.name.toLowerCase()}, электрик в ${district.nameGenitive.toLowerCase()}, ${service.title.toLowerCase()} ${district.name.toLowerCase()}, электрик Алматы`;
 
   const canonical = isAlmatyPage
-    ? `${BASE_URL}/${serviceId}-almaty`
-    : `${BASE_URL}/uslugi/${serviceId}/${district.id}`;
+    ? `${BASE_URL}/${effectiveServiceId}-almaty`
+    : isDistrictLanding
+      ? `${BASE_URL}/elektrik-${district.id}-rayon`
+      : `${BASE_URL}/uslugi/${effectiveServiceId}/${district.id}`;
 
   // ── Benefits ──────────────────────────────────────────────────────────────
   const benefits = [
-    `Выезд мастера в ${districtShort} за 30–45 минут`,
+    `Выезд мастера по ${districtDative} за ${arrivalTime}`,
     "Работаем 24/7, включая выходные и праздники",
     "Честные цены — стоимость согласуется до начала работ",
     "Гарантия на все виды работ",
@@ -61,12 +73,12 @@ const ServiceDistrictPage = () => {
   // ── FAQ (для FAQPage разметки) ─────────────────────────────────────────────
   const faqItems = [
     {
-      q: `Сколько стоит «${service.title}» в ${districtShort}?`,
-      a: `Стоимость услуги «${service.title}» в ${districtShort} — ${service.price}. Точная цена рассчитывается на месте после осмотра, согласуется до начала работ. Никаких скрытых доплат.`,
+      q: `Сколько стоит «${service.title}» в ${locationText}?`,
+      a: `Стоимость услуги «${service.title}» в ${locationText} — ${service.price}. Точная цена рассчитывается на месте после осмотра, согласуется до начала работ. Никаких скрытых доплат.`,
     },
     {
-      q: `Как быстро приедет электрик в ${districtShort}?`,
-      a: `Мастер приедет в ${districtShort} в течение 30–45 минут после звонка. Работаем круглосуточно, 7 дней в неделю, без выходных.`,
+      q: `Как быстро приедет электрик в ${district.nameGenitive}?`,
+      a: `Мастер приедет по ${districtDative} в течение ${arrivalTime} после звонка. Работаем круглосуточно, 7 дней в неделю, без выходных.`,
     },
     {
       q: "Есть ли гарантия на выполненные работы?",
@@ -78,7 +90,7 @@ const ServiceDistrictPage = () => {
     },
     {
       q: "Как оформить заявку на вызов электрика?",
-      a: `Позвоните по номеру +7 (705) 553-53-32 или +7 (707) 479-10-20, либо напишите в WhatsApp. Мастер-электрик выедет в ${districtShort} в течение 30–45 минут.`,
+      a: `Позвоните по номеру +7 (705) 553-53-32 или +7 (707) 479-10-20, либо напишите в WhatsApp. Мастер-электрик выедет по ${districtDative} в течение ${arrivalTime}.`,
     },
   ];
 
@@ -178,10 +190,10 @@ const ServiceDistrictPage = () => {
           </nav>
 
           <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
-            {service.title} в {locationText}
+            {isDistrictLanding ? `Электрик в ${locationText}` : `${service.title} в ${locationText}`}
           </h1>
           <p className="text-xl text-white/90 max-w-2xl mb-6">
-            {service.price} · Выезд за 30 мин · 24/7
+            {service.price} · Выезд за {arrivalTime} · 24/7
           </p>
           <div className="flex flex-wrap gap-4">
             <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm">
@@ -210,6 +222,31 @@ const ServiceDistrictPage = () => {
               <p className="text-gray-600 leading-relaxed mb-6">
                 {service.longDescription || service.description}
               </p>
+              {district.housingNote && (
+                <div className="bg-slate-50 border border-slate-100 rounded-xl p-5 mb-6">
+                  <h3 className="text-base font-bold text-gray-900 mb-2">
+                    Особенности работы в {locationText}
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{district.housingNote}</p>
+                </div>
+              )}
+              {district.microdistricts && district.microdistricts.length > 0 && (
+                <div className="mb-6">
+                  <h3 className="text-base font-bold text-gray-900 mb-3">
+                    Обслуживаемые микрорайоны и ориентиры:
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {district.microdistricts.map((m) => (
+                      <span
+                        key={m}
+                        className="inline-flex items-center gap-1 text-xs font-semibold bg-red-50 text-[#DC2626] px-3 py-1.5 rounded-full"
+                      >
+                        <MapPin size={12} /> {m}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
               <h3 className="text-xl font-bold mb-4">Наши преимущества в {locationText}:</h3>
               <ul className="space-y-3">
                 {benefits.map((item) => (
@@ -219,6 +256,38 @@ const ServiceDistrictPage = () => {
                   </li>
                 ))}
               </ul>
+              {(() => {
+                const guideMap: Record<string, { url: string; label: string }> = {
+                  "podkluchenie-tehniki": {
+                    url: "/blog/appliances",
+                    label: "Установка бытовой техники в Алматы: пошаговое руководство мастера Манаса"
+                  },
+                  "remont-provodki": {
+                    url: "/blog/wiring",
+                    label: "Признаки неисправной проводки: диагностика и ремонт от мастера Манаса"
+                  },
+                  "sborka-schitov": {
+                    url: "/blog/shield",
+                    label: "Современный электрощит, УЗО и реле напряжения: стандарт 2026"
+                  },
+                  "ustanovka-lyustr": {
+                    url: "/blog/lighting",
+                    label: "Как выбрать и установить люстру: советы мастера Манаса"
+                  }
+                };
+                const guide = guideMap[effectiveServiceId];
+                if (!guide) return null;
+                return (
+                  <div className="mt-6 p-5 bg-red-50 border border-red-100 rounded-xl">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#DC2626] mb-1">
+                      Подробная статья от лица мастера
+                    </div>
+                    <Link to={guide.url} className="font-bold text-gray-900 hover:text-[#DC2626] transition-colors text-base block">
+                      {guide.label} →
+                    </Link>
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Фото услуги */}
@@ -316,7 +385,7 @@ const ServiceDistrictPage = () => {
                 </div>
                 <div className="flex items-center gap-3 text-sm text-gray-600">
                   <MapPin size={18} className="text-amber-500 shrink-0" />
-                  <span>Выезд по {locationText}</span>
+                  <span>Выезд по {districtDative} ({arrivalTime})</span>
                 </div>
               </div>
               <div className="flex flex-col gap-3 mb-4">
@@ -343,6 +412,12 @@ const ServiceDistrictPage = () => {
               >
                 💬 WhatsApp
               </a>
+              <Link
+                to="/calculator"
+                className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 py-3 rounded-xl font-bold text-sm transition-colors mt-2.5"
+              >
+                🧮 Рассчитать в калькуляторе
+              </Link>
               <p className="text-xs text-gray-400 text-center mt-3">Звонок или WhatsApp · 24/7</p>
             </div>
           </div>

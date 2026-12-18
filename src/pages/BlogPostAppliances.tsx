@@ -1,27 +1,29 @@
 import SEO from "../components/SEO";
-import { Calendar, User, ArrowLeft, Plug, Phone, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { Calendar, User, ArrowLeft, Plug, Phone, AlertTriangle, CheckCircle2, MapPin, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
+import seoData from "../data/seo-data.json";
 
 const BlogPostAppliances = () => {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <SEO
-        title="Подключение мощной бытовой техники в Алматы 2026: плита, бойлер, обогреватели | Мастер Манас"
-        description="Как безопасно подключить индукционную плиту, духовой шкаф, бойлер и зимние обогреватели в квартире в Алматы. Выбор кабеля, автоматов, УЗО и цены на монтаж 2026."
-        keywords="подключение электроплиты Алматы, подключение индукционной плиты, подключение бойлера Алматы, отдельная линия под технику, электрик Алматы"
+        title="Установка бытовой техники в Алматы: пошаговое руководство мастера Манаса (2026)"
+        description="Как правильно выполняется установка и подключение бытовой техники в Алматы: индукционная плита, духовка, бойлер, стиральная и посудомоечная машины. Техническое обоснование, пошаговая схема от мастера Манаса и выезд по всем районам."
+        keywords="установка бытовой техники Алматы, подключение электроплиты Алматы, подключение индукционной плиты, подключение бойлера Алматы, отдельная линия под технику, электрик Алматы"
         canonical="https://manasmaster.kz/blog/appliances"
+        ogImage="https://manasmaster.kz/images/blog/appliances.png"
       />
 
       <script type="application/ld+json">
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "BlogPosting",
-          "headline": "Подключение мощной бытовой техники в Алматы: плита, бойлер, духовка и обогреватели",
-          "description": "Подробное руководство по безопасному подключению энергоёмкой техники в 2026 году: подбор кабеля, розеток, автоматов и цены на работы.",
+          "headline": "Установка и подключение бытовой техники в Алматы: пошаговое руководство от мастера Манаса",
+          "description": "Подробное техническое руководство от первого лица: как правильно подключить индукционную плиту, духовой шкаф, бойлер и стиральную машину в квартире или доме Алматы.",
           "datePublished": "2024-03-12",
-          "dateModified": "2026-12-18",
-          "author": { "@type": "Person", "name": "Манас" },
-          "publisher": { "@type": "Organization", "name": "Мастер Манас" },
+          "dateModified": "2026-12-19",
+          "author": { "@type": "Person", "name": "Мастер Манас" },
+          "publisher": { "@type": "Organization", "name": "Электрик Алматы — Мастер Манас" },
           "image": "https://manasmaster.kz/images/blog/appliances.png",
           "mainEntityOfPage": "https://manasmaster.kz/blog/appliances"
         })}
@@ -35,108 +37,317 @@ const BlogPostAppliances = () => {
           </Link>
 
           <article className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+            {/* Фото 1 — Обложка статьи */}
             <div className="h-80 md:h-[450px] relative overflow-hidden">
               <img
                 src="/images/blog/appliances.png"
-                alt="Подключение электроплиты, духовки и бойлера в квартире Алматы"
-                title="Подключение мощной бытовой техники — советы электрика"
+                alt="Установка и подключение бытовой техники в Алматы — работа мастера Манаса"
+                title="Установка бытовой техники в Алматы"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
               <div className="absolute bottom-0 left-0 p-8 md:p-12 w-full">
                 <div className="flex flex-wrap gap-3 mb-4">
-                  <span className="bg-[#DC2626] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Техника</span>
-                  <span className="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Обновлено в 2026</span>
+                  <span className="bg-[#DC2626] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Установка бытовой техники</span>
+                  <span className="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">От лица мастера · 2026</span>
                 </div>
                 <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
-                  Подключение мощной бытовой техники в Алматы: плита, бойлер, духовка и обогреватели
+                  Установка бытовой техники в Алматы: как я подключаю плиты, духовки и бойлеры по правилам ПУЭ
                 </h1>
                 <div className="flex flex-wrap items-center gap-6 text-sm text-gray-300 font-medium">
-                  <span className="flex items-center gap-2"><Calendar size={18} /> Обновлено: 18 Декабря 2026</span>
-                  <span className="flex items-center gap-2"><User size={18} /> Мастер Манас</span>
+                  <span className="flex items-center gap-2"><Calendar size={18} /> Обновлено: 19 Декабря 2026</span>
+                  <span className="flex items-center gap-2"><User size={18} /> Мастер Манас (опыт 15 лет)</span>
                 </div>
               </div>
             </div>
 
             <div className="p-8 md:p-12 lg:px-16 text-gray-700 font-medium leading-relaxed">
-              <p className="text-xl text-gray-600 italic border-l-4 border-red-500 pl-6 py-2 mb-10">
-                Почти половина срочных вызовов электрика в Алматы связана не с поломкой самих приборов, а с неправильным подключением: расплавленные тройники от обогревателей, сгоревшие розетки под духовкой и постоянное выбивание автоматов. Рассказываем, как подключить мощную технику безопасно и сохранить гарантию производителя.
+              {/* Вступление от первого лица */}
+              <p className="text-xl text-gray-700 italic border-l-4 border-[#DC2626] pl-6 py-2 mb-8 leading-relaxed">
+                Здравствуйте! Меня зовут Манас, я частный электрик в Алматы с 15-летним стажем. Почти каждую неделю я приезжаю на вызовы, где новая индукционная панель за 300 тысяч тенге сгорела при первом запуске или расплавилась розетка под бойлером. В этой статье я подробно и без воды расскажу, как именно я выполняю установку бытовой техники, почему нельзя экономить на сечении кабеля и какие этапы проверки гарантируют вам безопасность и сохранение заводской гарантии.
               </p>
 
-              <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Главное правило: почему удлинители и общие розетки опасны</h2>
-              <p className="mb-4">
-                Обычная бытовая розетка рассчитана максимум на 16 А — это около <strong>3,5 кВт</strong> суммарной нагрузки на всю линию. Если в одну розеточную группу включены чайник (2 кВт), микроволновка (1,2 кВт) и обогреватель (2 кВт), ток превышает 23 А. Кабель перегревается, контакты подгорают, а дешёвый удлинитель может вспыхнуть за несколько минут.
-              </p>
-              <p className="mb-6">
-                Для каждого прибора мощностью от 2 кВт по правилам ПУЭ прокладывается <strong>отдельная выделенная линия от электрощита</strong> с индивидуальным автоматом и дифзащитой.
-              </p>
-
-              <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-4">1. Индукционная варочная панель и духовой шкаф</h2>
-              <p className="mb-4">
-                Индукционные панели в 2026 году часто имеют мощность от 6,5 до 7,4 кВт, а духовые шкафы — 2,5–3,6 кВт. В новостройках Алматы их нередко приходится подключать с учётом того, однофазный (220 В) или трёхфазный (380 В) ввод в квартире:
-              </p>
-              <ul className="space-y-3 mb-6">
-                {[
-                  "Для однофазного ввода (220 В): медный кабель ВВГнг-LS 3×6 мм², автомат 32 А и силовая розетка 32 А либо клеммная коробка КЛК-5С",
-                  "Для трёхфазного ввода (380 В): кабель 5×2,5 мм² или 5×4 мм² и трёхполюсный автомат с правильной установкой перемычек на клеммнике плиты",
-                  "Для отдельного духового шкафа: отдельная линия 3×2,5 мм², автомат 16 А и качественная розетка с заземлением",
-                  "Обязательная проверка перемычек: неправильная схема на клеммной колодке индукционной панели мгновенно сжигает силовой модуль",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 size={20} className="text-green-500 shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-4">2. Бойлер (водонагреватель) и стиральная машина</h2>
-              <p className="mb-4">
-                Техника в санузле работает в условиях высокой влажности и контакта с водой. Даже новый ТЭН через 2–3 года жёсткой алматинской воды может дать микроутечку тока на корпус.
-              </p>
-              <ul className="space-y-3 mb-6">
-                {[
-                  "Отдельный кабель ВВГнг-LS 3×2,5 мм² от щитка без скруток в ванной",
-                  "Дифавтомат или УЗО 10 мА (тип А) + автомат 16 А",
-                  "Влагозащищённая розетка IP44 с крышкой и заземлением на расстоянии не ближе 60 см от душевой/ванны",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 size={20} className="text-green-500 shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="bg-red-50 border-l-4 border-[#DC2626] p-6 rounded-r-2xl my-8">
-                <div className="flex items-start gap-3">
-                  <AlertTriangle className="text-[#DC2626] shrink-0 mt-1" size={22} />
-                  <p className="m-0 font-medium text-sm">
-                    Зимнее предупреждение: никогда не включайте масляный радиатор, конвектор или тепловую пушку через дешёвый удлинитель «пилот» или тройник! Вилка обогревателя должна вставляться напрямую в исправную настенную розетку с затянутыми клеммами.
-                  </p>
+              {/* Содержание статьи (нумерованная навигация) */}
+              <nav aria-label="Содержание статьи" className="bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-10">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-[#DC2626] mb-3">
+                  Содержание руководства
                 </div>
+                <ol className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm font-semibold text-gray-800">
+                  <li><a href="#sec-1" className="hover:text-[#DC2626] transition-colors">1. Техническое обоснование и расчёт тока</a></li>
+                  <li><a href="#sec-2" className="hover:text-[#DC2626] transition-colors">2. Инфографика: схема подключения от щитка</a></li>
+                  <li><a href="#sec-3" className="hover:text-[#DC2626] transition-colors">3. Таблица подбора кабеля, автоматов и УЗО</a></li>
+                  <li><a href="#sec-4" className="hover:text-[#DC2626] transition-colors">4. Пошаговый алгоритм моей работы (6 шагов)</a></li>
+                  <li><a href="#sec-5" className="hover:text-[#DC2626] transition-colors">5. Случай из моей практики в Алматы</a></li>
+                  <li><a href="#sec-6" className="hover:text-[#DC2626] transition-colors">6. Цены 2026 года и выезд по всем районам</a></li>
+                </ol>
+              </nav>
+
+              {/* Раздел 1: Техническое обоснование */}
+              <h2 id="sec-1" className="text-2xl font-bold text-gray-900 mt-10 mb-4 flex items-center gap-3">
+                <span className="w-8 h-8 rounded-lg bg-[#DC2626] text-white text-sm font-extrabold flex items-center justify-center shrink-0">1</span>
+                Техническое обоснование: почему обычная розетка не выдерживает мощную технику
+              </h2>
+              <p className="mb-4">
+                Давайте начнём с простой физики, которую обязан знать каждый мастер. Обычная бытовая розетка в квартире рассчитана на номинальный ток <strong>16 ампер</strong>. По формуле мощности <strong>P = U × I</strong> (220 В × 16 А) максимальная нагрузка на всю розеточную линию составляет <strong>3,5 кВт</strong>. И это — предельный кратковременный максимум, а при длительной работе (2–3 часа подряд) контакты начинают греться уже при 2,5–3 кВт.
+              </p>
+              <p className="mb-4">
+                Теперь посмотрим на реальную мощность современной техники, которую я подключаю в квартирах и домах Алматы:
+              </p>
+              <ul className="space-y-2.5 mb-6">
+                {[
+                  "Индукционная или электрическая варочная панель — 6,5–7,4 кВт (рабочий ток до 32–34 А при 220 В)",
+                  "Электрический духовой шкаф — 2,8–3,6 кВт (ток до 16 А)",
+                  "Накопительный бойлер (водонагреватель) — 1,5–2,5 кВт, проточный — от 5 до 8 кВт",
+                  "Стиральная и посудомоечная машины в режиме нагрева воды — 2,0–2,4 кВт каждая",
+                  "Зимние масляные обогреватели и конвекторы — 1,5–2,5 кВт при непрерывной работе часами",
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <CheckCircle2 size={20} className="text-green-500 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mb-6">
+                Если посадить духовку и посудомойку на один старый кабель или воткнуть мощный прибор через тройник, ток в жилах превысит допустимый. В лучшем случае выбьет автомат. В худшем — особенно в панельных домах Ауэзовского, Алмалинского и Бостандыкского районов со старой алюминиевой проводкой — оплавится изоляция в распределительной коробке или загорится розетка за кухонным гарнитуром.
+              </p>
+
+              {/* Фото 2 — Процесс подключения техники */}
+              <figure className="my-8">
+                <img
+                  src="/images/services/podkluchenie-tehniki.png"
+                  alt="Проверка силовой линии и клеммной колодки перед подключением электроплиты"
+                  className="w-full h-72 md:h-80 object-cover rounded-2xl shadow-md border border-gray-100"
+                  loading="lazy"
+                />
+                <figcaption className="text-xs text-gray-500 mt-2 text-center">
+                  Перед подключением варочной панели я обязательно проверяю сечение кабеля, фазировку и схему перемычек на клеммной колодке.
+                </figcaption>
+              </figure>
+
+              {/* Раздел 2: Визуальная инфографика и схема подключения */}
+              <h2 id="sec-2" className="text-2xl font-bold text-gray-900 mt-10 mb-4 flex items-center gap-3">
+                <span className="w-8 h-8 rounded-lg bg-[#DC2626] text-white text-sm font-extrabold flex items-center justify-center shrink-0">2</span>
+                Инфографика: правильная схема подключения мощной техники от электрощита
+              </h2>
+              <p className="mb-5">
+                Чтобы было наглядно понятно, как я строю защиту в квартире или частном доме, посмотрите на схему ниже. Обратите внимание: каждый энергоёмкий прибор идёт <strong>отдельной линией</strong> через свой автомат и защищён реле напряжения от скачков 380 В.
+              </p>
+              <div className="bg-slate-900 rounded-2xl p-5 md:p-7 my-6 overflow-x-auto shadow-lg">
+                <div className="text-xs font-bold uppercase tracking-wider text-red-400 mb-3 text-center">
+                  Схема №1 · Распределение силовых линий в квартире (Мастер Манас, Алматы)
+                </div>
+                <svg viewBox="0 0 760 285" className="w-full min-w-[600px] h-auto" role="img" aria-label="Схема подключения бытовой техники от электрощита: вводной автомат, реле напряжения, УЗО и отдельные линии на плиту, духовку и бойлер">
+                  {/* Вводной блок */}
+                  <rect x="15" y="100" width="125" height="70" rx="10" fill="#1e293b" stroke="#f87171" strokeWidth="2" />
+                  <text x="77" y="128" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Ввод 220/380 В</text>
+                  <text x="77" y="148" fill="#cbd5e1" fontSize="10" textAnchor="middle">Вводной автомат</text>
+                  <text x="77" y="162" fill="#f87171" fontSize="10" fontWeight="700" textAnchor="middle">40 А / 50 А</text>
+
+                  {/* Стрелка 1 */}
+                  <line x1="140" y1="135" x2="175" y2="135" stroke="#94a3b8" strokeWidth="2" />
+                  <polygon points="175,130 185,135 175,140" fill="#94a3b8" />
+
+                  {/* Реле напряжения */}
+                  <rect x="185" y="100" width="135" height="70" rx="10" fill="#1e293b" stroke="#fbbf24" strokeWidth="2" />
+                  <text x="252" y="127" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Реле напряжения</text>
+                  <text x="252" y="145" fill="#fde68a" fontSize="10" textAnchor="middle">Защита от 380 В</text>
+                  <text x="252" y="160" fill="#cbd5e1" fontSize="10" textAnchor="middle">Порог 195–250 В</text>
+
+                  {/* Разветвление на 3 ветки */}
+                  <line x1="320" y1="135" x2="365" y2="135" stroke="#94a3b8" strokeWidth="2" />
+                  <line x1="365" y1="45" x2="365" y2="225" stroke="#94a3b8" strokeWidth="2" />
+
+                  {/* Ветка 1: Индукционная плита */}
+                  <line x1="365" y1="45" x2="400" y2="45" stroke="#ef4444" strokeWidth="2" />
+                  <rect x="400" y="15" width="155" height="60" rx="8" fill="#334155" stroke="#ef4444" strokeWidth="1.5" />
+                  <text x="477" y="38" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">Автомат 32 А + УЗО 30 мА</text>
+                  <text x="477" y="56" fill="#fca5a5" fontSize="10" textAnchor="middle">Кабель ВВГнг-LS 3×6 мм²</text>
+                  <line x1="555" y1="45" x2="585" y2="45" stroke="#ef4444" strokeWidth="2" />
+                  <rect x="585" y="15" width="160" height="60" rx="8" fill="#dc2626" />
+                  <text x="665" y="40" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Индукционная плита</text>
+                  <text x="665" y="57" fill="#fee2e2" fontSize="10" textAnchor="middle">Розетка 32 А / КЛК-5С</text>
+
+                  {/* Ветка 2: Духовой шкаф */}
+                  <line x1="365" y1="135" x2="400" y2="135" stroke="#38bdf8" strokeWidth="2" />
+                  <rect x="400" y="105" width="155" height="60" rx="8" fill="#334155" stroke="#38bdf8" strokeWidth="1.5" />
+                  <text x="477" y="128" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">Автомат 16 А + УЗО 30 мА</text>
+                  <text x="477" y="146" fill="#bae6fd" fontSize="10" textAnchor="middle">Кабель ВВГнг-LS 3×2,5 мм²</text>
+                  <line x1="555" y1="135" x2="585" y2="135" stroke="#38bdf8" strokeWidth="2" />
+                  <rect x="585" y="105" width="160" height="60" rx="8" fill="#0284c7" />
+                  <text x="665" y="130" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Духовка / Посудомойка</text>
+                  <text x="665" y="147" fill="#e0f2fe" fontSize="10" textAnchor="middle">Розетка 16 А с PE</text>
+
+                  {/* Ветка 3: Бойлер / Стиральная машина */}
+                  <line x1="365" y1="225" x2="400" y2="225" stroke="#4ade80" strokeWidth="2" />
+                  <rect x="400" y="195" width="155" height="60" rx="8" fill="#334155" stroke="#4ade80" strokeWidth="1.5" />
+                  <text x="477" y="218" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">Дифавтомат 16 А / 10 мА</text>
+                  <text x="477" y="236" fill="#bbf7d0" fontSize="10" textAnchor="middle">Тип А · ВВГнг-LS 3×2,5 мм²</text>
+                  <line x1="555" y1="225" x2="585" y2="225" stroke="#4ade80" strokeWidth="2" />
+                  <rect x="585" y="195" width="160" height="60" rx="8" fill="#16a34a" />
+                  <text x="665" y="220" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Бойлер / Стиралка</text>
+                  <text x="665" y="237" fill="#dcfce7" fontSize="10" textAnchor="middle">Влагозащита IP44</text>
+                </svg>
               </div>
 
-              <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-4">3. Кондиционеры, электрокотлы и сушильные машины</h2>
-              <p className="mb-6">
-                Для сплит-систем и сушильных машин с тепловым насосом нужна отдельная линия 3×2,5 мм² с автоматом 16–20 А (характеристика «C»). Для электрических котлов в частных домах Алматы и пригорода (Каскелен, Талгар, Бесагаш) обязателен расчёт сечения кабеля под мощность котла (обычно 6–15 кВт), отдельное УЗО и реле контроля фаз.
+              {/* Раздел 3: Подбор кабеля и автоматики */}
+              <h2 id="sec-3" className="text-2xl font-bold text-gray-900 mt-10 mb-4 flex items-center gap-3">
+                <span className="w-8 h-8 rounded-lg bg-[#DC2626] text-white text-sm font-extrabold flex items-center justify-center shrink-0">3</span>
+                Какой кабель, автомат и УЗО я ставлю для каждого прибора
+              </h2>
+              <p className="mb-4">
+                По нормам ПУЭ (Правила устройства электроустановок) для любой стационарной техники мощностью от 2 кВт прокладывается <strong>отдельная выделенная медная линия кабелем ВВГнг(А)-LS</strong> (негорючий, с пониженным дымовыделением) напрямую от электрощита. Вот моя рабочая таблица подбора:
               </p>
-
-              <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Цены на подключение бытовой техники в Алматы (2026)</h2>
               <div className="overflow-x-auto mb-8">
                 <table className="w-full border-collapse text-sm">
                   <thead>
                     <tr className="bg-red-50">
-                      <th className="text-left p-4 font-bold text-gray-900">Услуга</th>
-                      <th className="text-right p-4 font-bold text-gray-900">Стоимость работы</th>
+                      <th className="text-left p-4 font-bold text-gray-900 rounded-tl-lg">Бытовая техника</th>
+                      <th className="text-center p-4 font-bold text-gray-900">Кабель (медь)</th>
+                      <th className="text-center p-4 font-bold text-gray-900">Автомат</th>
+                      <th className="text-right p-4 font-bold text-gray-900 rounded-tr-lg">Дифзащита и розетка</th>
                     </tr>
                   </thead>
                   <tbody>
                     {[
-                      ["Подключение индукционной плиты / электроплиты", "от 8 000 ₸"],
-                      ["Подключение духового шкафа на готовую линию", "от 6 000 ₸"],
-                      ["Прокладка отдельной силовой линии от щита для плиты", "от 12 000 ₸"],
-                      ["Подключение бойлера с установкой автомата и УЗО", "от 10 000 ₸"],
-                      ["Подключение стиральной или сушильной машины", "от 5 000 ₸"],
-                      ["Подключение кондиционера к щитку", "от 8 000 ₸"],
+                      ["Индукционная плита (220 В)", "ВВГнг-LS 3×6 мм²", "32 А (хар-ка C)", "УЗО 40 А / 30 мА + силовая 32 А или КЛК-5С"],
+                      ["Индукционная плита (380 В)", "ВВГнг-LS 5×2,5–4 мм²", "3P 16–25 А", "УЗО 3P+N 30 мА + клеммник КЛК-5С"],
+                      ["Духовой шкаф", "ВВГнг-LS 3×2,5 мм²", "16 А", "УЗО 30 мА + розетка с заземлением"],
+                      ["Бойлер и стиральная машина", "ВВГнг-LS 3×2,5 мм²", "16 А", "Дифавтомат 10 мА (тип А) + розетка IP44"],
+                      ["Посудомоечная машина", "ВВГнг-LS 3×2,5 мм²", "16 А", "УЗО 30 мА (тип А) + розетка вне зоны слива"],
+                      ["Кондиционер (сплит-система)", "ВВГнг-LS 3×2,5 мм²", "16–20 А (хар-ка C)", "Отдельная линия на щиток"],
+                    ].map(([device, cable, amp, protection], i) => (
+                      <tr key={i} className="border-b border-gray-100 hover:bg-gray-50">
+                        <td className="p-4 text-gray-800 font-semibold">{device}</td>
+                        <td className="p-4 text-center text-gray-600">{cable}</td>
+                        <td className="p-4 text-center font-bold text-blue-600">{amp}</td>
+                        <td className="p-4 text-right text-gray-600">{protection}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-2xl my-8">
+                <div className="flex items-start gap-3">
+                  <AlertTriangle className="text-amber-600 shrink-0 mt-1" size={22} />
+                  <p className="m-0 font-medium text-amber-950 text-sm">
+                    <strong>Важная тонкость по индукционным панелям:</strong> на обратной стороне корпуса почти всегда есть 5 клемм и медные перемычки. Если квартира подключена на 220 В, а перемычки стоят под 380 В — будет работать только половина конфорок. А если наоборот — при 380 В оставить перемычку от 220 В, силовой модуль сгорит с хлопком в первую же секунду. Такой ремонт по гарантии не принимают!
+                  </p>
+                </div>
+              </div>
+
+              {/* Фото 3 — Электрощит и выделенные автоматы */}
+              <figure className="my-8">
+                <img
+                  src="/images/portfolio/portfolio-sborka-shhitov.png"
+                  alt="Собранный электрощит с отдельными автоматами, УЗО и реле напряжения для бытовой техники"
+                  className="w-full h-72 md:h-80 object-cover rounded-2xl shadow-md border border-gray-100"
+                  loading="lazy"
+                />
+                <figcaption className="text-xs text-gray-500 mt-2 text-center">
+                  Пример аккуратного распределения линий в щите: каждая мощная единица техники защищена своим автоматом и УЗО.
+                </figcaption>
+              </figure>
+
+              {/* Раздел 4: Пошаговая технология работы */}
+              <h2 id="sec-4" className="text-2xl font-bold text-gray-900 mt-10 mb-6 flex items-center gap-3">
+                <span className="w-8 h-8 rounded-lg bg-[#DC2626] text-white text-sm font-extrabold flex items-center justify-center shrink-0">4</span>
+                Как проходит установка бытовой техники: мой пошаговый алгоритм
+              </h2>
+              <p className="mb-6">
+                Когда вы вызываете меня на дом, я никогда не подключаю прибор «на глазок». Работа всегда идёт по строгому регламенту из 6 шагов:
+              </p>
+              <div className="space-y-4 mb-8">
+                {[
+                  {
+                    step: "Шаг 1. Диагностика щитка и замера напряжения",
+                    text: "Мультиметром измеряю реальное напряжение в сети (норма 220–230 В), проверяю наличие рабочего контура заземления (PE) и оцениваю состояние вводного автомата. В новостройках Алматы часто приходится подтягивать ослабленные клеммы от застройщика."
+                  },
+                  {
+                    step: "Шаг 2. Проверка существующей линии или прокладка новой",
+                    text: "Определяю реальное сечение провода штангенциркулем. Если кабель тонкий или алюминиевый — прокладываю отдельную медную линию ВВГнг-LS от щитка аккуратно в кабель-канале, за плинтусом или в штробе (по согласованию с вами)."
+                  },
+                  {
+                    step: "Шаг 3. Монтаж защиты в электрощите",
+                    text: "Устанавливаю на DIN-рейку индивидуальный автомат нужного номинала (Schneider Electric, Hager или ABB) и УЗО/дифавтомат. Для влажных зон (бойлер, стиральная машина) обязательно ставлю УЗО 10 мА типа А."
+                  },
+                  {
+                    step: "Шаг 4. Правильное подключение клеммника и обжим жил",
+                    text: "Если кабель многожильный (ПВС или КГ), я обязательно обжимаю концы наконечниками НШВИ пресс-клещами — никогда не зажимаю «лохматую» медь под винт, иначе контакт со временем ослабнет и начнёт греться. Выставляю схему перемычек строго по паспорту прибора."
+                  },
+                  {
+                    step: "Шаг 5. Установка силовой розетки или клеммной коробки",
+                    text: "Для встраиваемых панелей и духовок, где за мебелью мало глубины, рекомендую стационарную коробку КЛК-5С: она компактная и исключает нагрев вилки. Для бойлеров в ванной — только влагозащищённые розетки IP44 на безопасном удалении от воды."
+                  },
+                  {
+                    step: "Шаг 6. Тестовый запуск под нагрузкой и инструктаж",
+                    text: "Включаю технику на максимальный режим (все конфорки плиты или нагрев бойлера), замеряю токовыми клещами реальный ток потребления и проверяю кнопку «TEST» на УЗО. После работы убираю пыль и показываю вам, какой автомат в щите отвечает за новый прибор."
+                  }
+                ].map((item, i) => (
+                  <div key={i} className="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                    <h3 className="font-bold text-gray-900 text-base mb-2 flex items-center gap-2">
+                      <ShieldCheck size={18} className="text-[#DC2626] shrink-0" />
+                      {item.step}
+                    </h3>
+                    <p className="text-sm text-gray-600 leading-relaxed">{item.text}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Фото 4 — Мастер за работой */}
+              <figure className="my-8">
+                <img
+                  src="/images/master-manas-electrician.webp"
+                  alt="Мастер-электрик Манас проверяет электрощит и автоматы перед запуском техники"
+                  className="w-full h-72 md:h-80 object-cover rounded-2xl shadow-md border border-gray-100"
+                  loading="lazy"
+                />
+                <figcaption className="text-xs text-gray-500 mt-2 text-center">
+                  Мастер Манас на объекте в Алматы: проверка клемм, номиналов автоматов и тестирование под нагрузкой.
+                </figcaption>
+              </figure>
+
+              {/* Раздел 5: Личный случай из практики мастера */}
+              <h2 id="sec-5" className="text-2xl font-bold text-gray-900 mt-10 mb-4 flex items-center gap-3">
+                <span className="w-8 h-8 rounded-lg bg-[#DC2626] text-white text-sm font-extrabold flex items-center justify-center shrink-0">5</span>
+                Случай из моей практики в Алматы: как сэкономить 180 000 ₸ на ремонте плиты
+              </h2>
+              <div className="bg-slate-50 border-l-4 border-slate-800 p-6 rounded-r-2xl mb-8 text-sm text-gray-700 leading-relaxed space-y-3">
+                <p>
+                  Недавно меня вызвали в новостройку в Бостандыкском районе (район Розыбакиева): хозяева купили новую индукционную панель Bosch, и мебельщики предложили «заодно подключить её за 5 тысяч». Хорошо, что заказчик решил перестраховаться и вызвал электрика.
+                </p>
+                <p>
+                  Когда я открыл клеммную коробку и прозвонил кабель от щитка, выяснилось, что застройщик завёл <strong>трёхфазный кабель (380 В)</strong>, но цвета жил были перепутаны — на синем проводе вместо нуля сидела вторая фаза! Если бы подключили по цветам без замера мультиметром, на плату пришло бы 380 вольт, и панель сгорела бы в первую же секунду.
+                </p>
+                <p>
+                  Я перемаркировал жилы, правильно выставил перемычки, поставил в щите реле контроля напряжения и дифавтомат, и запустил панель на полную мощность. Хозяин остался спокоен за технику и сохранил заводскую гарантию.
+                </p>
+              </div>
+
+              {/* Раздел 6: Цены */}
+              <h2 id="sec-6" className="text-2xl font-bold text-gray-900 mt-10 mb-4 flex items-center gap-3">
+                <span className="w-8 h-8 rounded-lg bg-[#DC2626] text-white text-sm font-extrabold flex items-center justify-center shrink-0">6</span>
+                Сколько стоит установка бытовой техники в Алматы (прайс 2026)
+              </h2>
+              <p className="mb-4">
+                Итоговую стоимость я всегда называю до начала работ после осмотра — никаких «сюрпризов» в конце. Выезд по городу входит в стоимость заказа:
+              </p>
+              <div className="overflow-x-auto mb-8">
+                <table className="w-full border-collapse text-sm">
+                  <thead>
+                    <tr className="bg-red-50">
+                      <th className="text-left p-4 font-bold text-gray-900 rounded-tl-lg">Вид работы</th>
+                      <th className="text-right p-4 font-bold text-gray-900 rounded-tr-lg">Стоимость</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["Подключение индукционной или электрической плиты (на готовую линию)", "от 8 000 ₸"],
+                      ["Подключение духового шкафа", "от 6 000 ₸"],
+                      ["Прокладка отдельной силовой линии от щита для плиты/духовки", "от 12 000 ₸"],
+                      ["Установка и подключение бойлера (автомат + УЗО + розетка)", "от 10 000 ₸"],
+                      ["Подключение стиральной, сушильной или посудомоечной машины", "от 5 000 ₸"],
+                      ["Подключение кондиционера / сплит-системы к щитку", "от 8 000 ₸"],
                     ].map(([name, price], i) => (
                       <tr key={i} className="border-b border-gray-100 hover:bg-gray-50">
                         <td className="p-4 text-gray-700">{name}</td>
@@ -147,21 +358,45 @@ const BlogPostAppliances = () => {
                 </table>
               </div>
 
-              <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-6">Частые вопросы</h2>
-              <div className="space-y-5 mb-8">
+              {/* Раздел 5: Гео-привязка по всем 8 районам Алматы */}
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 my-10">
+                <h2 className="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
+                  <MapPin className="text-[#DC2626]" size={22} />
+                  Установка бытовой техники в вашем районе Алматы
+                </h2>
+                <p className="text-sm text-gray-600 mb-5">
+                  Я выезжаю во все 8 районов города за 20–45 минут со своим инструментом, кабелем и клеммами. Выберите свой район, чтобы посмотреть время выезда и условия:
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {seoData.districts.map((d) => (
+                    <Link
+                      key={d.id}
+                      to={`/uslugi/podkluchenie-tehniki/${d.id}`}
+                      className="flex items-center justify-between bg-white px-4 py-3 rounded-xl border border-slate-200 hover:border-[#DC2626] hover:text-[#DC2626] text-sm font-semibold text-gray-800 transition-all"
+                    >
+                      <span>Установка бытовой техники — {d.name}</span>
+                      <span className="text-xs text-green-700 font-bold">{d.arrivalTime}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* FAQ */}
+              <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-6">Частые вопросы, которые мне задают клиенты</h2>
+              <div className="space-y-4 mb-8">
                 {[
                   {
-                    q: "Потеряю ли я гарантию на индукционную плиту при самостоятельном подключении?",
-                    a: "Да, многие сервисные центры в Казахстане отказывают в гарантийном ремонте, если плата сгорела из-за неправильной схемы перемычек или отсутствия заземления. Мастер проверяет фазировку, напряжение и схему подключения перед первым запуском."
+                    q: "Можно ли подключить варочную панель и духовку на один кабель 3×6 мм²?",
+                    a: "Да, если линия проложена медным кабелем 3×6 мм² и защищена автоматом 32 А, я могу разделить её на кухне через силовой мини-бокс с отдельным автоматом 16 А на духовку и клеммником на панель. Но просто скручивать два прибора под одну розетку нельзя."
                   },
                   {
-                    q: "Что лучше для варочной панели: силовая розетка 32 А или клеммная коробка?",
-                    a: "Если за духовым шкафом мало места, надёжнее поставить стационарную клеммную коробку КЛК-5С с прямым винтовым соединением — она не греется и занимает минимум глубины."
+                    q: "В моём доме нет заземления (старый фонд). Что делать с бойлером и стиралкой?",
+                    a: "Ни в коем случае не делайте «зануление» в розетке — при обрыве нуля на корпусе сразу появится 220 В! В старом фонде я обязательно ставлю чувствительное УЗО 10 мА или 30 мА: оно мгновенно обесточит прибор при малейшей утечке тока на корпус, даже без контура заземления."
                   },
                   {
-                    q: "Сколько времени занимает подключение техники?",
-                    a: "Подключение на готовую линию занимает 30–50 минут. Если нужно протянуть новый кабель от щита с установкой автомата — обычно 2–3 часа."
-                  },
+                    q: "Нужно ли мне самому покупать кабель, вилку и автоматы?",
+                    a: "Не обязательно. По телефону мы уточним модель техники и расстояние до щитка — я приеду со всем необходимым сертифицированным материалом (кабель ГОСТ, автоматы, клеммники, наконечники) и предоставлю чеки."
+                  }
                 ].map((faq, i) => (
                   <div key={i} className="bg-gray-50 rounded-2xl p-6">
                     <h3 className="font-bold text-gray-900 mb-2">{faq.q}</h3>
@@ -171,18 +406,31 @@ const BlogPostAppliances = () => {
               </div>
             </div>
 
+            {/* CTA — Телефоны мастера Манаса */}
             <div className="bg-red-50 border-t border-red-100 p-8 md:p-12 text-center">
               <Plug size={40} className="text-[#DC2626] mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-red-700 mb-4">
-                Нужно <Link to="/podkluchenie-tehniki-almaty" className="underline">подключить бытовую технику в Алматы</Link>?
+              <h3 className="text-2xl font-extrabold text-red-700 mb-3">
+                Нужна грамотная установка бытовой техники в Алматы?
               </h3>
-              <p className="text-gray-600 mb-6">Безопасное подключение плит, духовок, бойлеров и прокладка силовых линий с гарантией.</p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+                Позвоните мне напрямую или напишите в WhatsApp — проконсультирую по вашей технике, назову точную стоимость и приеду в удобное время 24/7.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-2xl mx-auto">
                 <a href="tel:+77055535332" className="inline-flex items-center justify-center px-8 py-4 bg-[#DC2626] text-white font-bold rounded-2xl shadow-xl hover:bg-[#B91C1C] transition-all text-lg flex-1">
                   <Phone size={20} className="mr-2" /> +7 (705) 553-53-32
                 </a>
                 <a href="tel:+77074791020" className="inline-flex items-center justify-center px-8 py-4 bg-[#DC2626] text-white font-bold rounded-2xl shadow-xl hover:bg-[#B91C1C] transition-all text-lg flex-1">
                   <Phone size={20} className="mr-2" /> +7 (707) 479-10-20
+                </a>
+              </div>
+              <div className="mt-4">
+                <a
+                  href="https://wa.me/77055535332"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-8 py-3 bg-[#25D366] hover:bg-[#1fb858] text-white font-bold rounded-xl transition-all text-sm"
+                >
+                  💬 Написать мастеру Манасу в WhatsApp
                 </a>
               </div>
             </div>

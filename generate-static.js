@@ -298,9 +298,11 @@ seoData.services.forEach(service => {
 
 // ─── Generate District landing pages (/elektrik-{districtId}-rayon) ──────────
 seoData.districts.forEach(district => {
-  const title = `Электрик в ${district.nameGenitive} Алматы | Вызов за 30 мин, 24/7 | Мастер Манас`;
-  const description = `Электрик в ${district.nameGenitive} Алматы — выезд за 30 минут, работаем 24/7. Ремонт проводки, установка люстр, розеток, сборка щита. от 3 500 ₸. ☎ ${PHONE1}.`;
-  const keywords = `электрик ${district.name.toLowerCase()}, электрик ${district.name.toLowerCase()} алматы, вызов электрика, услуги электрика ${district.name.toLowerCase()}`;
+  const arrival = district.arrivalTime || '30–40 мин';
+  const microPreview = (district.microdistricts || []).slice(0, 4).join(', ');
+  const title = `Электрик в ${district.nameGenitive} Алматы — выезд за ${arrival}, от 3 500 ₸, 24/7 | Мастер Манас`;
+  const description = `Электрик в ${district.nameGenitive} Алматы (${microPreview}) — выезд за ${arrival}, 24/7. Ремонт проводки, установка и ремонт люстры, установка генератора и бытовой техники, сборка щита. От 3 500 ₸. ☎ ${PHONE1}.`;
+  const keywords = `электрик ${district.name.toLowerCase()}, электрик в ${district.nameGenitive.toLowerCase()} алматы, вызов электрика ${district.name.toLowerCase()}, установка люстры ${district.name.toLowerCase()}, ремонт люстры, установка генератора, установка бытовой техники`;
   const canonical = `${BASE_URL}/elektrik-${district.id}-rayon`;
 
   const servicesLinks = seoData.services
@@ -310,38 +312,55 @@ seoData.districts.forEach(district => {
     </li>`)
     .join('');
 
+  const microBadges = (district.microdistricts || [])
+    .map(m => `<span style="display:inline-block;padding:6px 12px;margin:4px;background:#fef2f2;color:#DC2626;border-radius:20px;font-size:13px;font-weight:600">📍 ${m}</span>`)
+    .join('');
+
+  const otherDistrictsLinks = seoData.districts
+    .filter(d => d.id !== district.id)
+    .map(d => `<a href="${BASE_URL}/elektrik-${d.id}-rayon" style="display:inline-block;padding:8px 14px;margin:4px;border:1px solid #e5e7eb;color:#1f2937;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600">Электрик — ${d.name}</a>`)
+    .join('');
+
   const bodyHtml = `
 <div style="font-family:'Inter',Arial,sans-serif;color:#1f2937;max-width:1000px;margin:0 auto;padding:0 20px">
   <nav style="padding:16px 0;font-size:13px;color:#6b7280">
-    <a href="${BASE_URL}/" style="color:#DC2626">Главная</a> / Электрик в ${district.name}
+    <a href="${BASE_URL}/" style="color:#DC2626">Главная</a> / Электрик в ${district.nameGenitive} Алматы
   </nav>
 
   <header style="background:linear-gradient(135deg,#DC2626,#B91C1C);color:#fff;padding:40px;border-radius:12px;margin-bottom:32px">
     <h1 style="font-size:32px;font-weight:800;margin:0 0 12px 0">Электрик в ${district.nameGenitive} Алматы</h1>
-    <p style="font-size:16px;opacity:.9;margin:0 0 20px 0">Выезд за 30 мин · от 3 500 ₸ · Работаем 24/7</p>
+    <p style="font-size:16px;opacity:.9;margin:0 0 20px 0">Выезд за ${arrival} · от 3 500 ₸ · Работаем 24/7</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <a href="tel:+77055535332" style="background:#4ADE80;color:#111;padding:12px 24px;border-radius:8px;font-weight:700;text-decoration:none">📞 ${PHONE1}</a>
       <a href="${WA_LINK}" style="background:#fff;color:#DC2626;padding:12px 24px;border-radius:8px;font-weight:700;text-decoration:none">💬 WhatsApp</a>
+      <a href="${BASE_URL}/calculator" style="background:rgba(255,255,255,0.18);color:#fff;padding:12px 24px;border-radius:8px;font-weight:700;text-decoration:none">🧮 Калькулятор сметы</a>
     </div>
   </header>
 
   <section style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:32px;margin-bottom:24px">
-    <h2 style="font-size:22px;font-weight:700;margin-bottom:16px">Услуги электрика в ${district.nameGenitive} районе Алматы</h2>
-    <p style="color:#4b5563;line-height:1.7;margin-bottom:20px">
-      Мастер-электрик Манас выполняет все виды электромонтажных работ в ${district.nameGenitive} районе Алматы.
-      Выезд мастера по любому адресу района в течение 30–45 минут. Работаем круглосуточно, без выходных.
-      Честная стоимость — всегда согласуется до начала работ.
+    <h2 style="font-size:22px;font-weight:700;margin-bottom:16px">Услуги электрика в ${district.nameGenitive} Алматы</h2>
+    <p style="color:#4b5563;line-height:1.7;margin-bottom:16px">
+      ${district.housingNote || `Мастер-электрик Манас выполняет все виды электромонтажных работ в ${district.nameGenitive} Алматы.`}
     </p>
+    <p style="color:#4b5563;line-height:1.7;margin-bottom:20px">
+      Выезд мастера по ${district.nameDative || district.nameGenitive} Алматы — за ${arrival}, круглосуточно 24/7. Выполняем ремонт и замену проводки, сборку электрощитов, установку люстры, ремонт люстры, установку генератора и установку бытовой техники.
+    </p>
+    ${microBadges ? `<h3 style="font-size:17px;font-weight:700;margin:20px 0 10px 0">Обслуживаемые микрорайоны:</h3><div style="margin-bottom:20px">${microBadges}</div>` : ''}
     <ul style="list-style:none;padding:0;margin:0">${servicesLinks}</ul>
   </section>
 
   <section style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:32px;margin-bottom:24px">
-    <h2 style="font-size:20px;font-weight:700;margin-bottom:16px">Почему выбирают нас в ${district.nameGenitive} районе</h2>
+    <h2 style="font-size:20px;font-weight:700;margin-bottom:16px">Почему выбирают нас в ${district.nameGenitive}</h2>
     <ul style="list-style:none;padding:0;margin:0">
-      ${['Выезд за 30–45 минут по любому адресу района', 'Работаем 24/7 — ночь, выходные, праздники', 'Гарантия на все виды работ', 'Честные цены — стоимость согласуется до начала', 'Убираем за собой после завершения работ', 'Опытный мастер с профессиональным инструментом'].map(b =>
+      ${[`Выезд за ${arrival} по любому адресу в ${district.nameGenitive}`, 'Работаем 24/7 — ночь, выходные, праздники', 'Гарантия на все виды работ', 'Честные цены — стоимость согласуется до начала', 'Убираем за собой после завершения работ', 'Опытный мастер с профессиональным инструментом'].map(b =>
         `<li style="padding:8px 0;border-bottom:1px solid #e5e7eb;color:#4b5563"><span style="color:#22c55e;font-weight:700;margin-right:8px">✓</span>${b}</li>`
       ).join('')}
     </ul>
+  </section>
+
+  <section style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;margin-bottom:24px">
+    <h2 style="font-size:18px;font-weight:700;margin-bottom:12px">Электрик в других районах Алматы</h2>
+    <div>${otherDistrictsLinks}</div>
   </section>
 
   ${napBlock()}
