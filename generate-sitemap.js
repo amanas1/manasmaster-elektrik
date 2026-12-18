@@ -70,6 +70,7 @@ const generateSitemap = () => {
 
   // Add Blog posts
   const blogPosts = [
+    'vyzov-elektrika', 'ustanovka-generatora', 'remont-lustry',
     'safety', 'lighting', 'wiring', 'shield',
     'appliances', 'smarthome', 'floorheating',
     'ups', 'automation', 'landscape', 'emergency', 'ev',

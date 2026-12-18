@@ -583,6 +583,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manasmaster.kz/blog/vyzov-elektrika</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://manasmaster.kz/blog/ustanovka-generatora</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://manasmaster.kz/blog/remont-lustry</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://manasmaster.kz/blog/safety</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>

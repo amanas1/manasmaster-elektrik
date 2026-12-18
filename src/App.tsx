@@ -10,6 +10,9 @@ import BlogPostLighting from "./pages/BlogPostLighting";
 import BlogPostWiring from "./pages/BlogPostWiring";
 import BlogPostShield from "./pages/BlogPostShield";
 import BlogPostAppliances from "./pages/BlogPostAppliances";
+import BlogPostGenerator from "./pages/BlogPostGenerator";
+import BlogPostChandelierRepair from "./pages/BlogPostChandelierRepair";
+import BlogPostCallElectrician from "./pages/BlogPostCallElectrician";
 import BlogPostSmartHome from "./pages/BlogPostSmartHome";
 import BlogPostFloorHeating from "./pages/BlogPostFloorHeating";
 import BlogPostUps from "./pages/BlogPostUps";
@@ -55,6 +58,9 @@ function App() {
           <Route path="/blog/wiring" element={<BlogPostWiring />} />
           <Route path="/blog/shield" element={<BlogPostShield />} />
           <Route path="/blog/appliances" element={<BlogPostAppliances />} />
+          <Route path="/blog/ustanovka-generatora" element={<BlogPostGenerator />} />
+          <Route path="/blog/remont-lustry" element={<BlogPostChandelierRepair />} />
+          <Route path="/blog/vyzov-elektrika" element={<BlogPostCallElectrician />} />
           <Route path="/blog/smarthome" element={<BlogPostSmartHome />} />
           <Route path="/blog/floorheating" element={<BlogPostFloorHeating />} />
           <Route path="/blog/ups" element={<BlogPostUps />} />
@@ -69,6 +75,7 @@ function App() {
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/about" element={<About />} />
           <Route path="/contacts" element={<Contacts />} />
+          <Route path="/calculator" element={<Calculator />} />
           <Route path="/tools/calculator" element={<Calculator />} />
           <Route path="/tools/booking" element={<Booking />} />
           <Route path="/tools/feedback" element={<FeedbackPage />} />

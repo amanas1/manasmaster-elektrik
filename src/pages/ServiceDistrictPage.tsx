@@ -258,9 +258,25 @@ const ServiceDistrictPage = () => {
               </ul>
               {(() => {
                 const guideMap: Record<string, { url: string; label: string }> = {
+                  "vyzov-elektrika": {
+                    url: "/blog/vyzov-elektrika",
+                    label: "Вызвать электрика в Алматы 24/7: как проходит срочный выезд и честная смета"
+                  },
                   "podkluchenie-tehniki": {
                     url: "/blog/appliances",
                     label: "Установка бытовой техники в Алматы: пошаговое руководство мастера Манаса"
+                  },
+                  "ustanovka-generatora": {
+                    url: "/blog/ustanovka-generatora",
+                    label: "Установка генератора в Алматы: АВР, рубильник I–0–II и 5 опасных ошибок"
+                  },
+                  "remont-lustry": {
+                    url: "/blog/remont-lustry",
+                    label: "Ремонт люстры в Алматы: замена LED-драйвера, блока пульта и проводки"
+                  },
+                  "ustanovka-lyustr": {
+                    url: "/blog/lighting",
+                    label: "Установка люстры в Алматы: монтаж на натяжной и бетонный потолок"
                   },
                   "remont-provodki": {
                     url: "/blog/wiring",
@@ -269,10 +285,6 @@ const ServiceDistrictPage = () => {
                   "sborka-schitov": {
                     url: "/blog/shield",
                     label: "Современный электрощит, УЗО и реле напряжения: стандарт 2026"
-                  },
-                  "ustanovka-lyustr": {
-                    url: "/blog/lighting",
-                    label: "Как выбрать и установить люстру: советы мастера Манаса"
                   }
                 };
                 const guide = guideMap[effectiveServiceId];
