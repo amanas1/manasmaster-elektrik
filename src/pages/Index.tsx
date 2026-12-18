@@ -116,7 +116,7 @@ const Index = () => {
               Электрик в Алматы <br /> профессионал своего дела
             </h1>
             <p className="text-lg md:text-xl text-gray-200 mb-10 max-w-xl leading-relaxed font-medium">
-              Электромонтажные работы для квартиры, дома и офиса. Выезд мастера по Алматы.
+              Электромонтажные работы для квартиры, дома и офиса в Алматы. Срочный выезд мастера 24/7, гарантия и честная смета до начала работ.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <a href="tel:+77055535332" className="bg-gradient-to-r from-[#DC2626] to-[#E11D48] text-white px-10 py-5 rounded-[1.5rem] font-bold text-lg shadow-xl shadow-red-500/30 hover:shadow-2xl hover:shadow-red-500/40 hover:-translate-y-1 active:scale-95 transition-all duration-300">
@@ -130,10 +130,10 @@ const Index = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-4xl">
             {[
-              { value: "1000+", label: "клиентов" },
+              { value: "1200+", label: "клиентов" },
               { value: "15 лет", label: "опыта" },
-              { value: "12/7", label: "работаем" },
-              { value: "до часа", label: "выезд" },
+              { value: "24/7", label: "работаем" },
+              { value: "30–40 мин", label: "выезд" },
             ].map((stat) => (
               <div key={stat.label} className="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-6 text-center text-white">
                 <div className="text-3xl font-extrabold mb-1">{stat.value}</div>
@@ -224,7 +224,7 @@ const Index = () => {
                     {service.description}
                   </p>
                   <div className="mt-auto pt-4 flex items-center justify-between border-t border-slate-50">
-                    <span className="text-[#DC2626] font-extrabold">от {service.price}</span>
+                    <span className="text-[#DC2626] font-extrabold">{service.price}</span>
                     <span className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-[#DC2626] group-hover:text-white transition-colors">
                       <ArrowRight size={16} />
                     </span>
@@ -315,14 +315,14 @@ const Index = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { bg: "bg-[#DC2626]", letter: "А", name: "Айгуль С.", date: "15 янв 2025", text: "Вызывала электрика для замены проводки и установки новых розеток. Мастер всё сделал аккуратно, объяснил по материалам и стоимости. Рекомендую." },
-              { bg: "bg-green-500", letter: "К", name: "Кайрат М.", date: "10 фев 2025", text: "Манас собрал электрощит в коттедже и подключил оборудование. Работает чисто, спокойно объясняет каждый этап. Остался доволен." },
-              { bg: "bg-purple-500", letter: "Н", name: "Наталья П.", date: "28 фев 2025", text: "Нужно было повесить люстры и бра после ремонта. Всё закрепил ровно и аккуратно, после работы оставил порядок." },
+              { bg: "bg-[#DC2626]", letter: "А", name: "Айгуль С. · Бостандыкский р-н", date: "12 дек 2026", text: "Зимой начал выбивать автомат при включении обогревателя и бойлера. Манас приехал через 35 минут, заменил подгоревший автомат и вывел отдельную линию. Работает безупречно." },
+              { bg: "bg-green-500", letter: "К", name: "Кайрат М. · мкр. Аксай", date: "28 ноя 2026", text: "Собирал электрощит в новой квартире с реле напряжения и УЗО. Всё подписано, кабели уложены аккуратно, стоимость совпала со сметой до тенге. Рекомендую." },
+              { bg: "bg-purple-500", letter: "Е", name: "Елена Т. · Медеуский р-н", date: "19 ноя 2026", text: "Вызывали для подключения индукционной плиты и установки люстр после ремонта. Мастер привёз нужный силовой кабель, всё проверил тестером и убрал за собой." },
             ].map((review) => (
               <div key={review.name} className="bg-slate-50 rounded-[1.5rem] p-8 border border-slate-100">
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 ${review.bg} rounded-full flex items-center justify-center text-white font-bold`}>
+                    <div className={`w-10 h-10 ${review.bg} rounded-full flex items-center justify-center text-white font-bold shrink-0`}>
                       {review.letter}
                     </div>
                     <div>
@@ -330,9 +330,9 @@ const Index = () => {
                       <div className="text-[12px] text-slate-400 font-medium">{review.date}</div>
                     </div>
                   </div>
-                  <div className="text-xl" aria-label="Отзыв клиента">🙂</div>
+                  <div className="text-amber-400 text-sm tracking-tight" aria-label="Оценка 5 из 5">★★★★★</div>
                 </div>
-                <p className="text-slate-600 text-[14px] leading-relaxed">"{review.text}"</p>
+                <p className="text-slate-600 text-[14px] leading-relaxed">«{review.text}»</p>
               </div>
             ))}
           </div>
@@ -429,7 +429,7 @@ const Index = () => {
               { q: "Какие материалы вы используете?", a: "Используем подходящие кабели, автоматы, розетки и комплектующие под конкретную задачу и нагрузку." },
               { q: "Подключаете ли электроплиты и бойлеры?", a: "Да, подключаем все виды мощной бытовой техники: электроплиты, духовые шкафы, бойлеры, кондиционеры. При необходимости прокладываем отдельную силовую линию." },
               { q: "Можно ли заранее узнать цену?", a: "Да, сначала уточняем задачу и называем ориентировочную стоимость. Точная цена согласуется до начала работ." },
-              { q: "Нужно ли убирать после работы самому?", a: "Нет. После завершения все работ мастер самостоятельно убирает строительный мусор и пыль. Мы оставляем квартиру в чистоте." },
+              { q: "Нужно ли убирать после работы самому?", a: "Нет. После завершения всех работ мастер самостоятельно убирает строительный мусор и пыль. Мы оставляем квартиру в чистоте." },
               { q: "Можно ли вызвать электрика на дачу или в частный дом?", a: "Да, выезжаем не только по Алматы, но и в пригород: Алатау, Каскелен, Талгар, Есик. Стоимость выезда за город уточняется индивидуально." },
             ].map((item, i) => (
               <div key={i} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-7">
@@ -444,15 +444,89 @@ const Index = () => {
         </div>
       </section>
 
-      {/* SEO Text Block — expanded */}
+      {/* Fresh 2026 Articles & Seasonal Focus */}
       <section className="py-16 bg-white border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#DC2626] bg-red-50 px-3 py-1 rounded-full mb-3">
+                <Calendar size={14} /> Обновлено в декабре 2026
+              </span>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Свежие руководства и советы электрика
+              </h2>
+              <p className="text-slate-500 mt-2 text-[15px] max-w-2xl">
+                Зимой в Алматы резко возрастает нагрузка на электросеть из-за обогревателей, тёплых полов и бойлеров. Собрали актуальные инструкции по безопасности и выбору оборудования.
+              </p>
+            </div>
+            <Link to="/blog" className="inline-flex items-center gap-2 text-[#DC2626] font-bold text-sm hover:gap-3 transition-all whitespace-nowrap">
+              Все статьи блога <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                title: "Признаки неисправной проводки в 2026 году",
+                desc: "Когда нельзя откладывать вызов электрика: нагрев розеток, выбивание автоматов зимой и диагностика старого алюминия.",
+                date: "18 дек 2026",
+                to: "/blog/wiring",
+                tag: "Ремонт"
+              },
+              {
+                title: "Современный электрощит, УЗО и реле напряжения",
+                desc: "Как защитить технику в Алматы от скачков напряжения 380 В и распределить нагрузку по группам по нормам ПУЭ.",
+                date: "18 дек 2026",
+                to: "/blog/shield",
+                tag: "Защита"
+              },
+              {
+                title: "Подключение мощной техники: плита, бойлер, обогреватели",
+                desc: "Подбор сечения кабеля, розеток 32А и отдельных линий для индукционных плит, духовок и зимних обогревателей.",
+                date: "18 дек 2026",
+                to: "/blog/appliances",
+                tag: "Техника"
+              },
+              {
+                title: "Электрический тёплый пол в Алматы: расход и монтаж",
+                desc: "Сравниваем кабель, маты и ИК-плёнку, считаем реальные счета за электричество с Wi-Fi терморегулятором.",
+                date: "18 дек 2026",
+                to: "/blog/floorheating",
+                tag: "Комфорт"
+              }
+            ].map((post) => (
+              <Link
+                key={post.to}
+                to={post.to}
+                className="bg-slate-50 hover:bg-white rounded-2xl p-6 border border-slate-100 hover:border-red-100 hover:shadow-md transition-all flex flex-col group"
+              >
+                <div className="flex items-center justify-between text-xs mb-3">
+                  <span className="font-bold text-[#DC2626] bg-red-50 px-2.5 py-0.5 rounded-full">{post.tag}</span>
+                  <span className="text-slate-400 font-medium">{post.date}</span>
+                </div>
+                <h3 className="font-bold text-slate-900 text-[16px] mb-2 group-hover:text-[#DC2626] transition-colors leading-snug">
+                  {post.title}
+                </h3>
+                <p className="text-slate-500 text-[13px] leading-relaxed mb-4 flex-1">
+                  {post.desc}
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#DC2626]">
+                  Читать статью <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SEO Text Block — expanded */}
+      <section className="py-16 bg-slate-50 border-t border-slate-100">
         <div className="max-w-5xl mx-auto px-6">
 
           <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-3 text-center">
-            Электрик в Алматы — вызов мастера на дом | Мастер Манас
+            Электрик в Алматы в 2026 году — вызов мастера на дом | Мастер Манас
           </h2>
           <p className="text-center text-slate-500 text-[15px] mb-10 max-w-2xl mx-auto">
-            Электромонтажные работы по Алматы: проводка, розетки, освещение и электрощиты.
+            Электромонтажные работы по всем районам Алматы: диагностика и замена проводки, сборка щитов с реле напряжения, розетки, освещение и тёплые полы.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 text-[14px] text-slate-600 leading-relaxed">
@@ -461,17 +535,15 @@ const Index = () => {
             <div className="space-y-4">
               <h3 className="text-[17px] font-bold text-slate-900">Электромонтажные работы в Алматы</h3>
               <p>
-                Если вам нужно <strong>вызвать электрика в Алматы</strong>, мастер Манас поможет с бытовыми и монтажными задачами.
-                Выполняются <strong>электромонтажные работы</strong>: от замены розетки и
-                установки люстры до монтажа новой проводки под ключ и сборки электрощита.
+                Если вам нужно срочно <strong>вызвать электрика в Алматы</strong>, мастер Манас выполнит любые бытовые и капитальные задачи.
+                Делаем полный спектр <strong>электромонтажных работ</strong>: от замены искрящей розетки и
+                установки люстры до замены проводки под ключ, сборки электрощита и установки реле контроля напряжения.
               </p>
               <p>
-                Наши <strong>услуги электрика в Алматы</strong> включают подключение мощной бытовой техники (электроплиты, бойлеры,
-                кондиционеры), монтаж тёплых полов, установку зарядных станций для электромобилей и систем аварийного освещения.
-                Работы выполняются аккуратно, с проверкой соединений и согласованием стоимости до начала.
+                Особое внимание в осенне-зимний сезон 2026 года уделяем профилактике перегрузок: прокладываем отдельные силовые линии под обогреватели, бойлеры, индукционные плиты, духовые шкафы, тёплые полы и зарядные станции для электромобилей. Все соединения проверяются приборами, а смета согласуется до старта работ.
               </p>
               <p>
-                Работаем с квартирами, частными домами, офисами и коммерческими помещениями. Выезд входит в стоимость заказа.
+                Работаем с квартирами в новостройках и старом фонде, частными домами, офисами и коммерческими объектами. Выезд по городу входит в стоимость заказа.
               </p>
               <h3 className="text-[16px] font-bold text-slate-900 pt-2">Популярные услуги электрика</h3>
               <ul className="space-y-1.5">

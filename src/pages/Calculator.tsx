@@ -175,7 +175,7 @@ const CalculatorPage = () => {
           {/* Features */}
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
             {[
-              { icon: BadgeCheck, title: "Точный расчёт", desc: "Цены актуальны на 2025 год" },
+              { icon: BadgeCheck, title: "Точный расчёт", desc: "Цены актуальны на 2026 год" },
               { icon: Clock, title: "Выезд по Алматы", desc: "Согласуем удобное время" },
               { icon: Shield, title: "Без скрытых платежей", desc: "Стоимость фиксируется до начала работ" },
             ].map((f) => (

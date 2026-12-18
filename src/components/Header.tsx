@@ -81,7 +81,7 @@ const Header = () => {
               className="h-20 w-20 rounded-full object-cover shadow-lg shadow-red-500/30 group-hover:scale-105 transition-transform duration-300"
             />
             <div>
-              <h1 className="text-xl font-extrabold leading-none text-[#DC2626] tracking-tight">Электрик Алматы</h1>
+              <span className="block text-xl font-extrabold leading-none text-[#DC2626] tracking-tight whitespace-nowrap">Электрик Алматы</span>
               <p className="text-xs text-gray-500 font-medium tracking-wide">Мастер Манас</p>
             </div>
           </Link>

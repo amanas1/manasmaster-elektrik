@@ -206,7 +206,7 @@ const ServiceDistrictPage = () => {
 
             {/* Описание услуги */}
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
-              <h2 className="text-2xl font-bold mb-4">О услуге</h2>
+              <h2 className="text-2xl font-bold mb-4">Об услуге</h2>
               <p className="text-gray-600 leading-relaxed mb-6">
                 {service.longDescription || service.description}
               </p>

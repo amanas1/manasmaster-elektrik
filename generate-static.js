@@ -148,7 +148,7 @@ const buildServiceDistrictBody = (service, district) => {
     <!-- Left -->
     <div>
       <section style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:32px;margin-bottom:24px">
-        <h2 style="font-size:22px;font-weight:700;margin-bottom:16px">О услуге: ${service.title} в ${locationText}</h2>
+        <h2 style="font-size:22px;font-weight:700;margin-bottom:16px">Об услуге: ${service.title} в ${locationText}</h2>
         <p style="color:#4b5563;line-height:1.7;margin-bottom:20px">${service.longDescription || service.description}</p>
 
         <h3 style="font-size:18px;font-weight:700;margin-bottom:12px">Почему выбирают нас в ${districtName}:</h3>
@@ -569,6 +569,18 @@ const homepageBodyHtml = `
     </div>
   </section>
 
+  <!-- Fresh 2026 Articles -->
+  <section style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:32px;margin-bottom:40px">
+    <h2 style="font-size:24px;font-weight:700;margin-bottom:8px">Свежие руководства и советы электрика (Декабрь 2026)</h2>
+    <p style="color:#4b5563;margin-bottom:20px">Зимой в Алматы резко возрастает нагрузка на электросеть из-за обогревателей, тёплых полов и бойлеров. Актуальные инструкции и цены 2026 года:</p>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="padding:10px 0;border-bottom:1px solid #f3f4f6"><a href="${BASE_URL}/blog/wiring" style="color:#DC2626;font-weight:700;text-decoration:none">Признаки неисправной проводки в 2026 году: когда срочно звать электрика</a> — 7 симптомов аварийной проводки в старом фонде и новостройках Алматы.</li>
+      <li style="padding:10px 0;border-bottom:1px solid #f3f4f6"><a href="${BASE_URL}/blog/shield" style="color:#DC2626;font-weight:700;text-decoration:none">Современный электрощит, УЗО и реле напряжения: стандарт безопасности 2026</a> — защита техники в Алматы от скачков 380 В и схема групп.</li>
+      <li style="padding:10px 0;border-bottom:1px solid #f3f4f6"><a href="${BASE_URL}/blog/appliances" style="color:#DC2626;font-weight:700;text-decoration:none">Подключение мощной бытовой техники в Алматы: плита, бойлер, духовка и обогреватели</a> — выбор кабеля, розеток 32 А и УЗО 10 мА.</li>
+      <li style="padding:10px 0"><a href="${BASE_URL}/blog/floorheating" style="color:#DC2626;font-weight:700;text-decoration:none">Электрический тёплый пол в Алматы: реальный расход, выбор и ошибки монтажа</a> — расчёт расхода с Wi-Fi терморегулятором и цены 2026 года.</li>
+    </ul>
+  </section>
+
   ${napBlock()}
 </div>`;
 
@@ -582,6 +594,93 @@ const homepageSchemaTag = `<script type="application/ld+json">${JSON.stringify(h
 homepageHtml = homepageHtml.replace('</head>', `  ${homepageSchemaTag}\n</head>`);
 homepageHtml = homepageHtml.replace('<div id="root"></div>', `<div id="root">${homepageBodyHtml}</div>`);
 fs.writeFileSync(path.join(DIST_DIR, 'index.html'), homepageHtml);
+
+// ─── Generate updated 2026 Blog Post static pages ─────────────────────────────
+const updatedBlogPosts = [
+  {
+    slug: 'wiring',
+    title: 'Признаки неисправной проводки в 2026 году: когда срочно вызывать электрика | Алматы',
+    h1: 'Признаки неисправной проводки в 2026 году: когда срочно звать электрика',
+    description: '7 главных признаков неисправной электропроводки в квартире или доме в Алматы: нагрев розеток, выбивание автоматов, запах гари и мерцание света. Цены 2026 года и советы мастера.',
+    keywords: 'неисправная проводка, признаки плохой проводки, ремонт проводки Алматы 2026, замена электропроводки, электрик Алматы',
+    image: '/images/blog/wiring.png',
+    datePublished: '2024-03-14',
+    summary: 'В Алматы пик аварий приходится на зиму, когда одновременно включают обогреватели, бойлеры, тёплые полы и духовые шкафы. Разбираем 7 реальных симптомов неисправной проводки: нагрев розеток, регулярное выбивание автоматов, мерцание света, треск в выключателях, запах горелой пластмассы, потемнение обоев и пощипывание током от техники. Актуальные цены 2026 года: диагностика бесплатно при заказе работ, поиск обрыва от 8 000 ₸, выделенная линия от 10 000 ₸, полная замена проводки от 45 000 ₸.'
+  },
+  {
+    slug: 'shield',
+    title: 'Современный электрощит, УЗО и реле напряжения в 2026 году | Мастер Манас Алматы',
+    h1: 'Современный электрощит, УЗО и реле напряжения: стандарт безопасности 2026',
+    description: 'Как правильно собрать электрощит в квартире или доме в Алматы: выбор автоматов, УЗО 10/30 мА и реле контроля напряжения от скачков 380 В. Актуальные цены 2026 года.',
+    keywords: 'электрощит Алматы, сборка щита 2026, УЗО установка, реле напряжения Алматы, замена щитка, электрик Алматы',
+    image: '/images/blog/shield.png',
+    datePublished: '2024-03-13',
+    summary: 'В 2026 году в квартирах и коттеджах Алматы надёжный щит включает вводной двухполюсный автомат, реле контроля напряжения (защита от 380 В при обрыве нуля), УЗО 30 мА и 10 мА для влажных зон, а также групповые автоматы Schneider Electric, Hager или ABB. Сборка щита до 12 модулей — от 15 000 ₸, установка реле напряжения — от 5 000 ₸.'
+  },
+  {
+    slug: 'appliances',
+    title: 'Подключение мощной бытовой техники в Алматы 2026: плита, бойлер, обогреватели | Мастер Манас',
+    h1: 'Подключение мощной бытовой техники в Алматы: плита, бойлер, духовка и обогреватели',
+    description: 'Как безопасно подключить индукционную плиту, духовой шкаф, бойлер и зимние обогреватели в квартире в Алматы. Выбор кабеля, автоматов, УЗО и цены на монтаж 2026.',
+    keywords: 'подключение электроплиты Алматы, подключение индукционной плиты, подключение бойлера Алматы, отдельная линия под технику, электрик Алматы',
+    image: '/images/blog/appliances.png',
+    datePublished: '2024-03-12',
+    summary: 'Для индукционной плиты требуется выделенная линия ВВГнг-LS 3×6 мм², автомат 32 А и силовая розетка 32 А или клеммная коробка. Для бойлера и стиральной машины — кабель 3×2,5 мм², УЗО 10 мА и влагозащищённая розетка IP44. Зимние обогреватели нельзя подключать через тройники и удлинители. Подключение плиты в Алматы — от 8 000 ₸, бойлера — от 10 000 ₸.'
+  },
+  {
+    slug: 'floorheating',
+    title: 'Электрический тёплый пол в Алматы 2026: реальный расход, выбор и монтаж | Мастер Манас',
+    h1: 'Электрический тёплый пол в Алматы: реальный расход, выбор и ошибки монтажа',
+    description: 'Как выбрать и смонтировать электрический тёплый пол в квартире или доме в Алматы в 2026 году: кабель, маты, ИК-плёнка, реальный расход кВт с Wi-Fi терморегулятором и цены.',
+    keywords: 'тёплый пол Алматы 2026, монтаж тёплого пола Алматы, электрический тёплый пол расход, ремонт тёплого пола, терморегулятор Wi-Fi',
+    image: '/images/blog/floorheating.png',
+    datePublished: '2024-03-10',
+    summary: 'Сравниваем нагревательные маты под плитку (от 3 500 ₸/м²), резистивный кабель в стяжку (от 2 500 ₸/м²) и ИК-плёнку под ламинат (от 3 000 ₸/м²). Санузел 3 м² с Wi-Fi терморегулятором расходует 50–75 кВт·ч в месяц. Разбираем 4 главные ошибки укладки и способы локального ремонта обрыва кабеля без вскрытия всей плитки.'
+  }
+];
+
+updatedBlogPosts.forEach(post => {
+  const canonical = `${BASE_URL}/blog/${post.slug}`;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    'headline': post.h1,
+    'description': post.description,
+    'datePublished': post.datePublished,
+    'dateModified': currentDate,
+    'author': { '@type': 'Person', 'name': 'Манас' },
+    'publisher': { '@type': 'Organization', 'name': 'Мастер Манас' },
+    'image': `${BASE_URL}${post.image}`,
+    'mainEntityOfPage': canonical,
+  };
+  const bodyHtml = `
+<div style="font-family:'Inter',Arial,sans-serif;color:#1f2937;max-width:900px;margin:0 auto;padding:24px 20px">
+  <nav style="font-size:13px;color:#6b7280;margin-bottom:16px">
+    <a href="${BASE_URL}/" style="color:#DC2626">Главная</a> /
+    <a href="${BASE_URL}/blog" style="color:#DC2626">Блог</a> /
+    ${post.h1}
+  </nav>
+  <article style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:32px">
+    <h1 style="font-size:32px;font-weight:800;margin:0 0 12px 0;line-height:1.25">${post.h1}</h1>
+    <p style="font-size:13px;color:#6b7280;margin:0 0 20px 0">Обновлено: ${currentDate} · Автор: Мастер Манас</p>
+    <p style="font-size:16px;line-height:1.7;color:#374151">${post.summary}</p>
+  </article>
+  ${napBlock()}
+</div>`;
+
+  let html = buildHead(template, {
+    title: post.title,
+    description: post.description,
+    keywords: post.keywords,
+    canonical,
+    ogImage: `${BASE_URL}${post.image}`,
+  });
+  html = injectContent(html, { schema, bodyHtml });
+  const routeDir = path.join(DIST_DIR, 'blog', post.slug);
+  ensureDir(routeDir);
+  fs.writeFileSync(path.join(routeDir, 'index.html'), html);
+  generatedCount++;
+});
 
 // ─── Generate 404.html ────────────────────────────────────────────────────────
 fs.writeFileSync(path.join(DIST_DIR, '404.html'), template);
