@@ -111,78 +111,120 @@ const BlogPostAppliances = () => {
                 Если посадить духовку и посудомойку на один старый кабель или воткнуть мощный прибор через тройник, ток в жилах превысит допустимый. В лучшем случае выбьет автомат. В худшем — особенно в панельных домах Ауэзовского, Алмалинского и Бостандыкского районов со старой алюминиевой проводкой — оплавится изоляция в распределительной коробке или загорится розетка за кухонным гарнитуром.
               </p>
 
-              {/* Фото 2 — Процесс подключения техники */}
-              <figure className="my-8">
-                <img
-                  src="/images/services/podkluchenie-tehniki.png"
-                  alt="Проверка силовой линии и клеммной колодки перед подключением электроплиты"
-                  className="w-full h-72 md:h-80 object-cover rounded-2xl shadow-md border border-gray-100"
-                  loading="lazy"
-                />
-                <figcaption className="text-xs text-gray-500 mt-2 text-center">
-                  Перед подключением варочной панели я обязательно проверяю сечение кабеля, фазировку и схему перемычек на клеммной колодке.
+              {/* Фото 2 — Уникальное фото подключения индукционной плиты */}
+              <figure className="my-8 group">
+                <div className="overflow-hidden rounded-2xl shadow-md border border-gray-100">
+                  <img
+                    src="/images/blog/appliance-induction-wiring.jpg"
+                    alt="Подключение медного кабеля с наконечниками НШВИ к 5-контактному клеммнику индукционной плиты"
+                    className="w-full h-72 md:h-96 object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="text-xs text-gray-500 mt-2.5 text-center">
+                  Фото 1. Подключение медного кабеля с обжатыми наконечниками НШВИ к клеммнику индукционной варочной панели с проверкой перемычек и замером мультиметром.
                 </figcaption>
               </figure>
 
-              {/* Раздел 2: Визуальная инфографика и схема подключения */}
+              {/* Быстрая визуальная памятка (для тех, кто просматривает страницу глазами) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
+                <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-5 hover:shadow-md transition-shadow">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">✅ Как делаю я (правильно)</div>
+                  <ul className="space-y-1.5 text-sm text-emerald-950">
+                    <li>• Отдельная медная линия ВВГнг-LS от щита</li>
+                    <li>• Обжим многожильных проводов гильзами НШВИ</li>
+                    <li>• Реле напряжения + УЗО 10 мА для ванной</li>
+                    <li>• Проверка напряжения и токов под нагрузкой</li>
+                  </ul>
+                </div>
+                <div className="bg-red-50/80 border border-red-200 rounded-2xl p-5 hover:shadow-md transition-shadow">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-red-700 mb-2">❌ Как нельзя делать (опасно)</div>
+                  <ul className="space-y-1.5 text-sm text-red-950">
+                    <li>• Включать духовку и бойлер через тройник/удлинитель</li>
+                    <li>• Ставить автомат 25 А на тонкий кабель 2,5 мм²</li>
+                    <li>• Делать «зануление» в розетке старого дома</li>
+                    <li>• Подключать индукцию «по цветам» без замера фаз</li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Раздел 2: Визуальная инфографика и анимированная схема подключения */}
               <h2 id="sec-2" className="text-2xl font-bold text-gray-900 mt-10 mb-4 flex items-center gap-3">
                 <span className="w-8 h-8 rounded-lg bg-[#DC2626] text-white text-sm font-extrabold flex items-center justify-center shrink-0">2</span>
                 Инфографика: правильная схема подключения мощной техники от электрощита
               </h2>
               <p className="mb-5">
-                Чтобы было наглядно понятно, как я строю защиту в квартире или частном доме, посмотрите на схему ниже. Обратите внимание: каждый энергоёмкий прибор идёт <strong>отдельной линией</strong> через свой автомат и защищён реле напряжения от скачков 380 В.
+                Чтобы было наглядно понятно, как я строю защиту в квартире или частном доме, посмотрите на анимированную схему ниже. Обратите внимание: каждый энергоёмкий прибор идёт <strong>отдельной линией</strong> через свой автомат и защищён реле напряжения от скачков 380 В.
               </p>
               <div className="bg-slate-900 rounded-2xl p-5 md:p-7 my-6 overflow-x-auto shadow-lg">
-                <div className="text-xs font-bold uppercase tracking-wider text-red-400 mb-3 text-center">
-                  Схема №1 · Распределение силовых линий в квартире (Мастер Манас, Алматы)
+                <style>{`
+                  @keyframes flowCurrent {
+                    from { stroke-dashoffset: 24; }
+                    to { stroke-dashoffset: 0; }
+                  }
+                  .wire-flow {
+                    stroke-dasharray: 6 6;
+                    animation: flowCurrent 1.2s linear infinite;
+                  }
+                  @keyframes relayPulse {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0.45; }
+                  }
+                  .relay-led {
+                    animation: relayPulse 1.8s ease-in-out infinite;
+                  }
+                `}</style>
+                <div className="text-xs font-bold uppercase tracking-wider text-red-400 mb-3 text-center flex items-center justify-center gap-2">
+                  <span className="inline-block w-2 h-2 rounded-full bg-green-400 relay-led"></span>
+                  Схема №1 · Живая схема распределения силовых линий в квартире (Мастер Манас, Алматы)
                 </div>
-                <svg viewBox="0 0 760 285" className="w-full min-w-[600px] h-auto" role="img" aria-label="Схема подключения бытовой техники от электрощита: вводной автомат, реле напряжения, УЗО и отдельные линии на плиту, духовку и бойлер">
+                <svg viewBox="0 0 760 285" className="w-full min-w-[600px] h-auto" role="img" aria-label="Анимированная схема подключения бытовой техники от электрощита: вводной автомат, реле напряжения, УЗО и отдельные линии на плиту, духовку и бойлер">
                   {/* Вводной блок */}
                   <rect x="15" y="100" width="125" height="70" rx="10" fill="#1e293b" stroke="#f87171" strokeWidth="2" />
                   <text x="77" y="128" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Ввод 220/380 В</text>
                   <text x="77" y="148" fill="#cbd5e1" fontSize="10" textAnchor="middle">Вводной автомат</text>
                   <text x="77" y="162" fill="#f87171" fontSize="10" fontWeight="700" textAnchor="middle">40 А / 50 А</text>
 
-                  {/* Стрелка 1 */}
-                  <line x1="140" y1="135" x2="175" y2="135" stroke="#94a3b8" strokeWidth="2" />
-                  <polygon points="175,130 185,135 175,140" fill="#94a3b8" />
+                  {/* Анимированная линия 1 */}
+                  <line x1="140" y1="135" x2="180" y2="135" stroke="#fbbf24" strokeWidth="2.5" className="wire-flow" />
 
                   {/* Реле напряжения */}
                   <rect x="185" y="100" width="135" height="70" rx="10" fill="#1e293b" stroke="#fbbf24" strokeWidth="2" />
+                  <circle cx="305" cy="114" r="4" fill="#4ade80" className="relay-led" />
                   <text x="252" y="127" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Реле напряжения</text>
-                  <text x="252" y="145" fill="#fde68a" fontSize="10" textAnchor="middle">Защита от 380 В</text>
-                  <text x="252" y="160" fill="#cbd5e1" fontSize="10" textAnchor="middle">Порог 195–250 В</text>
+                  <text x="252" y="145" fill="#fde68a" fontSize="10" fontWeight="700" textAnchor="middle">224 В · Норма</text>
+                  <text x="252" y="160" fill="#cbd5e1" fontSize="10" textAnchor="middle">Отсечка &gt;250 В</text>
 
                   {/* Разветвление на 3 ветки */}
                   <line x1="320" y1="135" x2="365" y2="135" stroke="#94a3b8" strokeWidth="2" />
                   <line x1="365" y1="45" x2="365" y2="225" stroke="#94a3b8" strokeWidth="2" />
 
                   {/* Ветка 1: Индукционная плита */}
-                  <line x1="365" y1="45" x2="400" y2="45" stroke="#ef4444" strokeWidth="2" />
+                  <line x1="365" y1="45" x2="400" y2="45" stroke="#ef4444" strokeWidth="2.5" className="wire-flow" />
                   <rect x="400" y="15" width="155" height="60" rx="8" fill="#334155" stroke="#ef4444" strokeWidth="1.5" />
                   <text x="477" y="38" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">Автомат 32 А + УЗО 30 мА</text>
                   <text x="477" y="56" fill="#fca5a5" fontSize="10" textAnchor="middle">Кабель ВВГнг-LS 3×6 мм²</text>
-                  <line x1="555" y1="45" x2="585" y2="45" stroke="#ef4444" strokeWidth="2" />
+                  <line x1="555" y1="45" x2="585" y2="45" stroke="#ef4444" strokeWidth="2.5" className="wire-flow" />
                   <rect x="585" y="15" width="160" height="60" rx="8" fill="#dc2626" />
                   <text x="665" y="40" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Индукционная плита</text>
                   <text x="665" y="57" fill="#fee2e2" fontSize="10" textAnchor="middle">Розетка 32 А / КЛК-5С</text>
 
                   {/* Ветка 2: Духовой шкаф */}
-                  <line x1="365" y1="135" x2="400" y2="135" stroke="#38bdf8" strokeWidth="2" />
+                  <line x1="365" y1="135" x2="400" y2="135" stroke="#38bdf8" strokeWidth="2.5" className="wire-flow" />
                   <rect x="400" y="105" width="155" height="60" rx="8" fill="#334155" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="477" y="128" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">Автомат 16 А + УЗО 30 мА</text>
                   <text x="477" y="146" fill="#bae6fd" fontSize="10" textAnchor="middle">Кабель ВВГнг-LS 3×2,5 мм²</text>
-                  <line x1="555" y1="135" x2="585" y2="135" stroke="#38bdf8" strokeWidth="2" />
+                  <line x1="555" y1="135" x2="585" y2="135" stroke="#38bdf8" strokeWidth="2.5" className="wire-flow" />
                   <rect x="585" y="105" width="160" height="60" rx="8" fill="#0284c7" />
                   <text x="665" y="130" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Духовка / Посудомойка</text>
                   <text x="665" y="147" fill="#e0f2fe" fontSize="10" textAnchor="middle">Розетка 16 А с PE</text>
 
                   {/* Ветка 3: Бойлер / Стиральная машина */}
-                  <line x1="365" y1="225" x2="400" y2="225" stroke="#4ade80" strokeWidth="2" />
+                  <line x1="365" y1="225" x2="400" y2="225" stroke="#4ade80" strokeWidth="2.5" className="wire-flow" />
                   <rect x="400" y="195" width="155" height="60" rx="8" fill="#334155" stroke="#4ade80" strokeWidth="1.5" />
                   <text x="477" y="218" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">Дифавтомат 16 А / 10 мА</text>
                   <text x="477" y="236" fill="#bbf7d0" fontSize="10" textAnchor="middle">Тип А · ВВГнг-LS 3×2,5 мм²</text>
-                  <line x1="555" y1="225" x2="585" y2="225" stroke="#4ade80" strokeWidth="2" />
+                  <line x1="555" y1="225" x2="585" y2="225" stroke="#4ade80" strokeWidth="2.5" className="wire-flow" />
                   <rect x="585" y="195" width="160" height="60" rx="8" fill="#16a34a" />
                   <text x="665" y="220" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Бойлер / Стиралка</text>
                   <text x="665" y="237" fill="#dcfce7" fontSize="10" textAnchor="middle">Влагозащита IP44</text>
@@ -236,16 +278,18 @@ const BlogPostAppliances = () => {
                 </div>
               </div>
 
-              {/* Фото 3 — Электрощит и выделенные автоматы */}
-              <figure className="my-8">
-                <img
-                  src="/images/portfolio/portfolio-sborka-shhitov.png"
-                  alt="Собранный электрощит с отдельными автоматами, УЗО и реле напряжения для бытовой техники"
-                  className="w-full h-72 md:h-80 object-cover rounded-2xl shadow-md border border-gray-100"
-                  loading="lazy"
-                />
-                <figcaption className="text-xs text-gray-500 mt-2 text-center">
-                  Пример аккуратного распределения линий в щите: каждая мощная единица техники защищена своим автоматом и УЗО.
+              {/* Фото 3 — Уникальное фото электрощита с реле напряжения 224 В */}
+              <figure className="my-8 group">
+                <div className="overflow-hidden rounded-2xl shadow-md border border-gray-100">
+                  <img
+                    src="/images/blog/appliance-panel-relay.jpg"
+                    alt="Современный электрощит с автоматами, УЗО и цифровым реле напряжения 224 В"
+                    className="w-full h-72 md:h-96 object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="text-xs text-gray-500 mt-2.5 text-center">
+                  Фото 2. Сборка щитка для мощной техники: отдельные автоматы, УЗО и реле контроля напряжения (224 В), защищающее электронику от скачков.
                 </figcaption>
               </figure>
 
@@ -294,18 +338,35 @@ const BlogPostAppliances = () => {
                 ))}
               </div>
 
-              {/* Фото 4 — Мастер за работой */}
-              <figure className="my-8">
-                <img
-                  src="/images/master-manas-electrician.webp"
-                  alt="Мастер-электрик Манас проверяет электрощит и автоматы перед запуском техники"
-                  className="w-full h-72 md:h-80 object-cover rounded-2xl shadow-md border border-gray-100"
-                  loading="lazy"
-                />
-                <figcaption className="text-xs text-gray-500 mt-2 text-center">
-                  Мастер Манас на объекте в Алматы: проверка клемм, номиналов автоматов и тестирование под нагрузкой.
-                </figcaption>
-              </figure>
+              {/* Фото 4 и 5 — Галерея: Бойлер с IP44 + Замер мультиметром 230.4 В у духовки */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+                <figure className="group">
+                  <div className="overflow-hidden rounded-2xl shadow-md border border-gray-100">
+                    <img
+                      src="/images/blog/appliance-boiler-ip44.jpg"
+                      alt="Правильное подключение электрического бойлера в ванной через влагозащищённую розетку IP44"
+                      className="w-full h-64 object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption className="text-xs text-gray-500 mt-2 text-center">
+                    Фото 3. Бойлер в ванной: влагозащищённая розетка IP44 с крышкой и аккуратный ввод кабеля.
+                  </figcaption>
+                </figure>
+                <figure className="group">
+                  <div className="overflow-hidden rounded-2xl shadow-md border border-gray-100">
+                    <img
+                      src="/images/blog/appliance-oven-test.jpg"
+                      alt="Проверка силовой розетки для встроенного духового шкафа цифровым мультиметром 230,4 В"
+                      className="w-full h-64 object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption className="text-xs text-gray-500 mt-2 text-center">
+                    Фото 4. Контрольный замер напряжения (230,4 В) и заземления перед запуском духового шкафа.
+                  </figcaption>
+                </figure>
+              </div>
 
               {/* Раздел 5: Ошибки — чего НЕ нужно делать */}
               <h2 id="sec-5" className="text-2xl font-bold text-gray-900 mt-10 mb-4 flex items-center gap-3">
