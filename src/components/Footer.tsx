@@ -91,7 +91,7 @@ const Footer = () => {
                       <div className="text-sm font-bold text-gray-900 group-hover:text-[#DC2626] transition-colors">+7 (707) 479-10-20</div>
                     </div>
                   </a>
-                  <div className="text-xs text-gray-500 ml-11 mt-1">Звонок или WhatsApp</div>
+                  <div className="text-xs text-gray-500 ml-11 mt-1">Круглосуточно 24/7 · Звонок или WhatsApp</div>
                 </div>
               </li>
               <li>
